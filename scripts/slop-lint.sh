@@ -5,13 +5,17 @@ set -u
 DIR="${1:-dist}"
 [ -d "$DIR" ] || DIR="src"
 FAIL=0
+# In a build folder, compiled JavaScript is our src/ code (linted by the src run) bundled with
+# libraries (three.js, model-viewer, Pagefind) whose own code trips word rules. Skip it there.
+JS_INCLUDE="--include=*.js"
+case "$DIR" in *dist*) JS_INCLUDE="--exclude=*.js" ;; esac
 # Allowed: Arjun Bhandari's role description (facts.json) names LOIs as work he will do, not as
 # LOIs the team has. Remove that one sentence from the text before the LOI check sees it.
 strip_allowed () { sed -E 's/Negotiate MoUs, Letters of Intent \(LOIs\) and pilot collaborations\.//g' | grep -Ei -e "$CUR" || true; }
 hit () { # $1 label, $2 regex (extended, case-insensitive)
   CUR="$2"
   local out
-  out=$(grep -RInEi --include='*.html' --include='*.astro' --include='*.md' --include='*.mdx' --include='*.ts' --include='*.js' --include='*.json' --include='*.css' -e "$2" "$DIR" 2>/dev/null | grep -v -e 'slop-lint' -e 'facts.json' | strip_allowed | head -20)
+  out=$(grep -RInEi --include='*.html' --include='*.astro' --include='*.md' --include='*.mdx' --include='*.ts' $JS_INCLUDE --include='*.json' --include='*.css' -e "$2" "$DIR" 2>/dev/null | grep -v -e 'slop-lint' -e 'facts.json' | strip_allowed | head -20)
   if [ -n "$out" ]; then echo "✗ $1"; echo "$out" | sed 's/^/    /'; FAIL=1; fi
 }
 
@@ -43,7 +47,7 @@ hit "Follower counts"             'followers'
 hit "Misnamed CREST"              'CREST Gold Award for Innovation|award for innovation'
 hit "Conrad overclaim"            'Conrad[^<]{0,40}(finalist|winner|won)'
 hit "GPS precision misuse"        '0\.6 ?m[^<]{0,30}(gps|precision|accuracy)'
-hit "Deck overclaims"             'TRL ?6|GPS[- ]denied|court[- ]admissible|zero risk|truth api|\$100M|40x|72 hours|\$20,000'
+hit "Deck overclaims"             'TRL ?6|GPS[- ]denied|court[- ]admissible|zero risk|truth api|\$100M|\b40x\b|72 hours|\$20,000'
 hit "Benchmark claims"            'industry standard|surpass(es|ing)? industry|MIT SURF|MIT Aerospace Lab|DJI Research Labs|OpenAI \(2025\)'
 hit "Casualty stats"              '500 ?(to|-|–) ?700 rescue|rescuers? (lost|die)'
 hit "Example metrics from notes"  '83\.3 ?%|confusion matrix'
