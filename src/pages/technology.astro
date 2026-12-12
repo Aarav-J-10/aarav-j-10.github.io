@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import DroneViewer from '../components/DroneViewer.astro';
+import Blueprint from '../components/Blueprint.astro';
+import Workshop from '../components/Workshop.astro';
+import Todo from '../components/Todo.astro';
+import '../styles/components/technology.css';
+import { facts } from '../lib/site';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [interlock, singleUse] = facts.next_generation_designs;
+const guideFile = 'SkyRelief Sentinel Concept and Prototyping Guide.pdf';
+const guideKb = Math.round(fs.statSync(path.join(process.cwd(), 'public', 'docs', guideFile)).size / 1024);
+const t = facts.test_results;
+
+// Bauhaus roadmap. Dates the team hasn't set are TODOs: dev shows them, production drops them.
+const stages = [
+  { shape: 'circle', tone: 'signal', title: 'Built and flown (2024-25).', date: null, body: `Two drones, ${t.delivery_test_flights} test deliveries, drop-error data, CREST Gold.`, state: 'Done' },
+  { shape: 'square', tone: 'ink', title: 'Build the safety layer.', date: 'target date for building the safety layer', body: 'Frame-fresh interlock and single-use release, bench-tested first.', state: 'Planned' },
+  { shape: 'triangle', tone: 'blueprint', title: 'Try to break it.', date: 'target date for fault-injection tests', body: 'Fault-injection tests: stale video, people entering the zone, lost links, double release commands.', state: 'Planned' },
+  { shape: 'half', tone: 'signal', title: 'Supervised field pilots.', date: 'target date for supervised field pilots', body: 'With partner agencies, under DGCA rules, with an adult certified remote pilot.', state: 'Planned' },
+];
+---
+<Base
+  title="Technology | SkyRelief Sentinel"
+  description="Both SkyRelief drones in 3D, the hand-drawn wiring diagram, the full parts lists and the two next-generation safety designs."
+  og="technology"
+>
+  <section class="band page-head" aria-labelledby="tech-h">
+    <div class="wrap grid">
+      <div class="c1-8 band-head">
+        <h1 id="tech-h">How the two drones are built.</h1>
+        <p class="lead">The 3D models, the wiring diagram and the parts lists describe the working prototype. The two safety designs further down are not built yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <DroneViewer id="viewer" full heading="Both drones, part by part." />
+
+  <Blueprint id="hardware" title="Wiring and parts" />
+  <Workshop
+    id="inside"
+    heading="Inside the delivery drone."
+    intro="The flight controller, radio, power board and compass, photographed during the build and setup."
+    alt
+    items={[
+      { id: 'held-pixhawk', cap: 'Pixhawk 2.4.8, 3DR radio and GPS puck.', size: 'big', position: '40% 68%' },
+      { id: 'esc-arms', cap: 'Four ESCs on the power distribution board.', size: 'tall', position: '50% 40%' },
+      { id: 'held-up', cap: 'The finished frame, propellers off.', size: 'tall', position: '50% 40%' },
+      { id: 'mission-planner-compass', cap: 'Compass calibration: MAG_CAL_SUCCESS.', size: 'wide', position: '40% 50%' },
+      { id: 'compass-calibration', cap: 'Turning the drone through every axis to calibrate.', size: 'wide', position: '50% 50%' },
+    ]}
+  />
+
+  <section class="band" id="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="c1-7 band-head">
+          <h2 id="next-h">The next generation: two safety designs.</h2>
+          <p>{facts.project.status}</p>
+        </div>
+      </div>
+
+      <div class="designs">
+        <article class="design" aria-labelledby="d1-h">
+          <h3 id="d1-h">{interlock.name}</h3>
+          <p class="status-label">Design stage</p>
+          <p>{interlock.summary}</p>
+          <figure class="block-diagram" aria-labelledby="d1-cap">
+            <ol class="bd-inputs" role="list" aria-label="Checks">
+              <li class="bd-box">Operator approval is valid</li>
+              <li class="bd-box">Scene-check frame is under about 250 ms old</li>
+              <li class="bd-box">Drone is steady inside the drop circle</li>
+            </ol>
+            <div class="bd-join" aria-hidden="true"></div>
+            <div class="bd-box bd-box--core">Separate microcontroller</div>
+            <div class="bd-arrow" aria-hidden="true"></div>
+            <div class="bd-split">
+              <div class="bd-box bd-box--out">All checks pass: power the release</div>
+              <div class="bd-box">Any check fails: the payload stays on board</div>
+            </div>
+            <figcaption id="d1-cap">Block diagram of the planned interlock. Design stage; not built or tested.</figcaption>
+          </figure>
+        </article>
+
+        <article class="design" aria-labelledby="d2-h">
+          <h3 id="d2-h">{singleUse.name}</h3>
+          <p class="status-label">Design stage</p>
+          <p>{singleUse.summary}</p>
+          <figure class="block-diagram" aria-labelledby="d2-cap">
+            <div class="bd-box">Charged on the ground</div>
+            <div class="bd-arrow" aria-hidden="true"></div>
+            <div class="bd-box bd-box--core">Supercapacitor: energy for one cut</div>
+            <div class="bd-arrow" aria-hidden="true"></div>
+            <div class="bd-box bd-box--out">Burn-wire cut releases the payload</div>
+            <div class="bd-arrow" aria-hidden="true"></div>
+            <div class="bd-box">Recharging blocked in the air until a ground reset</div>
+            <figcaption id="d2-cap">Block diagram of the planned single-use release. Design stage; not built or tested.</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <p class="guide-link">
+        <a href={encodeURI(`/docs/${guideFile}`)} download>Download the Concept and Prototyping Guide</a>
+        <span class="mono"> (PDF, 5 pages, {guideKb} KB)</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--alt" id="roadmap" aria-labelledby="roadmap-h">
+    <div class="wrap">
+      <h2 id="roadmap-h">Roadmap.</h2>
+      <ol class="bauhaus" role="list">
+        {stages.map((s) => (
+          <li class:list={['bh-block', `bh-${s.shape}`, `tone-${s.tone}`]}>
+            <svg class="bh-shape" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              {s.shape === 'circle' && <circle cx="60" cy="60" r="56" />}
+              {s.shape === 'square' && <rect x="6" y="6" width="108" height="108" />}
+              {s.shape === 'triangle' && <polygon points="60,6 116,114 4,114" />}
+              {s.shape === 'half' && <path d="M4 114 A56 56 0 0 1 116 114 Z" />}
+            </svg>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            {s.date && <Todo what={s.date} />}
+            <p class="bh-state">{s.state}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>

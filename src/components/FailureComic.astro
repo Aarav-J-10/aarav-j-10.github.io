@@ -1,0 +1,63 @@
+---
+// Three panels from dated log entries. Captions are TODO from the founders: until then each
+// panel shows the date and log title, and the caption box reads "Write-up coming".
+import '../styles/components/comic.css';
+import { recordTodo } from '../lib/site';
+import { sessions, totalHours } from '../lib/data';
+void totalHours;
+
+// The drone's ink silhouette (top view of the X frame), reused in every panel.
+const drone = (tx: number, ty: number, rot: number, extra = '') => `
+<g transform="translate(${tx} ${ty}) rotate(${rot})" class="ink">
+  <line x1="-62" y1="-62" x2="62" y2="62"/><line x1="62" y1="-62" x2="-62" y2="62"/>
+  <rect x="-20" y="-20" width="40" height="40" rx="4"/>
+  <circle cx="0" cy="-30" r="9"/>
+  ${[[-62, -62], [62, -62], [-62, 62], [62, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/><ellipse cx="${x}" cy="${y}" rx="34" ry="5" transform="rotate(${x * y > 0 ? 20 : -20} ${x} ${y})"/>`).join('')}
+  ${extra}
+</g>`;
+
+const glitch = sessions.filter((s) => s.task === 'Fixing glitches');
+const crash = sessions.find((s) => s.task.startsWith('Repairs to damaged parts'))!;
+const panels = [
+  {
+    date: `${glitch[0].date} to ${glitch[glitch.length - 1].date}`,
+    title: glitch[0].task,
+    sound: 'BZZT',
+    art: drone(150, 120, -8, '<path class="ink-thin" d="M-8 -20 l10 -14 l-6 0 l10 -16"/><path class="ink-thin" d="M14 -18 l12 -10 l-6 -2 l12 -10"/>'),
+    todo: 'failure-log caption for "Fixing glitches" (what went wrong and what fixed it)',
+  },
+  {
+    date: crash.date,
+    title: crash.task,
+    sound: 'CRACK',
+    art: drone(150, 132, 24, '<path class="ink-thin" d="M40 40 l14 6 l-4 10 l14 8"/>') + '<line class="ink" x1="20" y1="214" x2="280" y2="214"/>',
+    todo: 'failure-log caption for the 2025-06-26 crash repairs (what crashed, why, and what changed)',
+  },
+  {
+    date: '',
+    title: 'The 1 failed delivery out of 20',
+    sound: 'THUD',
+    art: drone(110, 82, 0, '<line class="ink-thin" x1="0" y1="20" x2="0" y2="60"/>') + '<rect class="ink" x="196" y="174" width="34" height="26"/><ellipse class="ink-thin" cx="110" cy="206" rx="56" ry="10"/><line class="ink" x1="20" y1="212" x2="280" y2="212"/>',
+    todo: 'failure-log caption for the 1 failed delivery out of 20 (what happened)',
+  },
+];
+for (const p of panels) recordTodo(p.todo, '/#failures');
+---
+<section class="band band--alt" id="failures" aria-labelledby="failures-h">
+  <div class="wrap">
+    <h2 id="failures-h">What broke, and what we changed.</h2>
+    <ol class="comic" role="list">
+      {panels.map((p) => (
+        <li class="panel">
+          <div class="panel-caption">
+            {p.date && <p class="mono">{p.date}</p>}
+            <p class="panel-title">{p.title}</p>
+            <p class="panel-writeup">Write-up coming</p>
+          </div>
+          <svg class="panel-art" viewBox="0 0 300 230" aria-hidden="true" focusable="false"><Fragment set:html={p.art} /></svg>
+          <span class="panel-sound" aria-hidden="true">{p.sound}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

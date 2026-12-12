@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PartnerForm from '../components/PartnerForm.astro';
+import CopyButton from '../components/CopyButton.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// The letter itself is everything after the first horizontal rule in docs/support-letter-template.md.
+const md = fs.readFileSync(path.join(process.cwd(), 'docs', 'support-letter-template.md'), 'utf8').replace(/\r\n/g, '\n');
+const [intro, ...rest] = md.split(/\n---\n/);
+const letter = rest.join('\n---\n').trim();
+const guidance = intro.replace(/^#.*\n+/, '').trim();
+---
+<Base
+  title="Partner with us | SkyRelief Sentinel"
+  description="Host a supervised trial of SkyRelief Sentinel, review the design or write a letter of support. What a pilot involves and how to get in touch."
+  og="partners"
+>
+  <section class="band page-head" aria-labelledby="partners-h">
+    <div class="wrap grid">
+      <div class="c1-8 band-head">
+        <h1 id="partners-h">Partner with us on a supervised trial.</h1>
+        <p class="lead">We're looking for disaster-response agencies, NGOs, hospitals and researchers to review the design and host supervised trials.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#form">Go to the enquiry form</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--alt" aria-label="How a pilot works">
+    <div class="wrap">
+      <div class="pilot-terms">
+        <div>
+          <h2>What a pilot involves</h2>
+          <p>A supervised trial of one or two days on a cleared site. It runs under DGCA rules with an adult certified remote pilot in command. We fly dummy payloads first, and we share a report with you afterwards.</p>
+        </div>
+        <div>
+          <h2>What we need from you</h2>
+          <p>A site, a point of contact, and honest feedback.</p>
+        </div>
+        <div>
+          <h2>What you get</h2>
+          <p>A written test report, the flight data, and early access to the system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="letter" aria-labelledby="letter-h">
+    <div class="wrap grid">
+      <div class="c1-8 band-head">
+        <h2 id="letter-h">Letter of support.</h2>
+        <p>{guidance}</p>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href="/press-kit/support-letter-template.docx" download>Download the template (Word)</a>
+          <CopyButton target="#letter-text" label="Copy template text" />
+        </div>
+        <details class="letter-preview">
+          <summary>Read the template</summary>
+          <pre id="letter-text" class="letter-text">{letter}</pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <PartnerForm />
+</Base>
+<style is:global>
+  .pilot-terms { display: grid; border-block-start: 1px solid var(--line); }
+  .pilot-terms > div { display: grid; gap: 8px 24px; padding-block: 28px; border-block-end: 1px solid var(--line); }
+  @media (min-width: 960px) { .pilot-terms > div { grid-template-columns: repeat(12, minmax(0, 1fr)); } .pilot-terms h2 { grid-column: 1 / span 4; } .pilot-terms p { grid-column: 5 / span 7; } }
+  .pilot-terms h2 { margin: 0; font-size: clamp(22px, 2.2vw, 28px); font-stretch: 100%; font-weight: 650; line-height: 1.15; }
+  .pilot-terms p { margin: 0; max-inline-size: 60ch; }
+  .letter-preview { margin-block-start: 20px; }
+  .letter-preview summary { cursor: pointer; min-block-size: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+  .letter-text {
+    white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .875rem; line-height: 1.55;
+    border: 1px solid var(--line); padding: 16px; margin: 8px 0 0; background: var(--bg-2); color: var(--ink);
+  }
+</style>

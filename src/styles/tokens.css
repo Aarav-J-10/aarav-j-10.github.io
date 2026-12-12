@@ -1,0 +1,62 @@
+/* Design tokens (MASTER_PROMPT Part D). The dark theme is the default. */
+:root {
+  color-scheme: dark light;
+  --bg: #0A0F0D;        /* night field: near-black with a green-grey cast */
+  --bg-2: #111915;      /* raised band */
+  --line: #24322C;      /* hairlines, 1px */
+  --ink: #EAF2EE;       /* body text on --bg (16.9:1) */
+  --ink-2: #A9BBB3;     /* secondary text on --bg only */
+  --signal: #FF5B1F;    /* SAR orange: primary buttons, key numbers, focus ring */
+  --signal-ink: #0A0F0D;
+  --go: #3DDC97;        /* ONLY the GO state of the mission simulator */
+  --abort: #FF2D55;     /* ONLY the ABORT state of the mission simulator */
+  --blueprint: #0D3A78; /* ONLY the hardware blueprint band */
+  --paper: #F5F7F5;     /* light theme background: cool white, never cream */
+
+  /* Logo colour: --ink on the dark theme. Navy is never used on the dark background. */
+  --logo: var(--ink);
+
+  --font-sans: 'Archivo Variable', 'Archivo Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-hover: 120ms;
+  --t-ui: 240ms;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --col-gap: 24px;
+  --max: 1320px;
+  --section-pad: clamp(72px, 10vw, 160px);
+  --header-h: 72px;
+
+  --radius-btn: 14px;
+  --radius-card: 10px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F7F5; --bg-2: #E9EEEB; --line: #CBD5D0; --ink: #0A0F0D; --ink-2: #3C4B45;
+  --signal: #D9480F; --signal-ink: #FFFFFF;
+  /* Light theme only: the team's navy. */
+  --brand-navy: #1B2140;
+  --logo: var(--brand-navy);
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Size-adjusted fallbacks so the swap to the web fonts doesn't shift layout. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 98.3%;
+  ascent-override: 89.3%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Courier');
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,13 @@
+.history-grid { margin-block-start: 16px; align-items: start; }
+.halftones { display: grid; gap: 32px; }
+.halftone { position: relative; }
+.halftone-frame { position: relative; overflow: hidden; background: var(--bg); }
+.halftone-frame .photo img { display: block; }
+.halftone-canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.halftone.is-revealed .halftone-canvas { display: none; }
+.halftone-toggle { margin-block-start: 10px; }
+.phases li { padding-block: 14px; border-block-start: 1px solid var(--line); }
+.phases h3 { font-size: 1.125rem; margin-block-end: 4px; }
+.csv-link { margin-block-start: 22px; font-weight: 600; }
+.history-range { margin-block-start: 8px; font-size: .9375rem; }
+.halftone-canvas.has-hole { -webkit-mask-image: radial-gradient(circle 70px at var(--hx) var(--hy), transparent 69px, #000 70px); mask-image: radial-gradient(circle 70px at var(--hx) var(--hy), transparent 69px, #000 70px); }

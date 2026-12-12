@@ -1,0 +1,233 @@
+{
+    "_rule": "Every number, award, name and claim on the website must come from this file. If a fact is not here, it does not go on the site. To add a fact, add it here with a 'proof' path or URL first.",
+    "last_verified": "2026-12-12",
+    "project": {
+        "product_name": "SkyRelief Sentinel",
+        "team_name": "Skylab Dynamics",
+        "earlier_project_name": "SkyRelief",
+        "earlier_project_title": "SkyRelief - An Autonomous dual drone aerial payload delivery system",
+        "one_line": "A two-drone system that scouts a drop zone on live video, lets a human approve the drop, and then flies emergency supplies in.",
+        "city": "Ahmedabad, Gujarat, India",
+        "coordinates": "23.02 N, 72.57 E",
+        "category": "Aerospace and Aviation",
+        "status": "Working student-built prototype. The next generation adds a frame-fresh release interlock and a single-use, energy-limited release. Both are designs, not yet built or tested."
+    },
+    "people": {
+        "founders": [
+            {
+                "name": "Aarav Jalan",
+                "role": "Co-founder",
+                "school": "Adani International School",
+                "photo": "assets/team/aarav-jalan.jpg"
+            },
+            {
+                "name": "Abhinav Patro",
+                "role": "Co-founder",
+                "school": "SSRVM School, Ahmedabad",
+                "photo": "assets/team/abhinav-patro.jpg",
+                "note": "Co-built the original 2024-25 prototype and drew the wiring diagram (assets/evidence/circuit.jpg is signed by him)."
+            }
+        ],
+        "founding_members": [
+            {
+                "name": "Arjun Bhandari",
+                "role": "Founding member",
+                "school": "Eklavya School, Ahmedabad",
+                "photo": "assets/team/arjun-bhandari.jpg",
+                "skyrelief_role": "Head of Strategic Partnerships",
+                "ownership": "Partnership ownership",
+                "responsibilities": [
+                    "Lead NGO, government and industry outreach.",
+                    "Establish institutional partnerships and secure pilot commitments.",
+                    "Develop relationships with disaster-response organisations and potential deployment partners.",
+                    "Negotiate MoUs, Letters of Intent (LOIs) and pilot collaborations.",
+                    "Coordinate external stakeholder engagement."
+                ],
+                "other_venture": "Co-founder of ReWorth, a temple flower-waste recycling venture in Ahmedabad, where he owns unit economics, A/B/C grading thresholds and buyer research.",
+                "photo_description": "Seated on a rock on a mountain trail with a city and peaks behind him.",
+                "source": "https://mrveer-101.github.io/ReWorth/founders.html"
+            },
+            {
+                "name": "Amanat Parekh",
+                "role": "Founding member",
+                "school": "Eklavya School, Ahmedabad",
+                "photo": "assets/team/amanat-parekh.jpg",
+                "skyrelief_role": "Head of Communications and Community Engagement",
+                "responsibilities": [
+                    "Lead social media strategy, branding and digital presence.",
+                    "Manage public relations, media outreach and awareness campaigns.",
+                    "Build relationships with NGOs and community organisations alongside Arjun.",
+                    "Develop stakeholder communication and impact-reporting strategies.",
+                    "Coordinate ethical deployment guidelines, safety communication and community engagement."
+                ],
+                "other_venture": "Co-founder of ReWorth, where she owns temple relationships and ethics, including the 'collected free, recycled right' principle and the Batch Passport that makes each batch traceable.",
+                "source": "https://mrveer-101.github.io/ReWorth/founders.html"
+            },
+            {
+                "name": "Veer Patel",
+                "role": "Founding member",
+                "school": "Sattva Vikas",
+                "photo": "assets/team/veer-patel.jpg",
+                "skyrelief_role": "Head of Business Strategy and Finance",
+                "ownership": "Business ownership",
+                "responsibilities": [
+                    "Develop the business model and monetisation strategy.",
+                    "Conduct TAM, SAM and SOM market analysis.",
+                    "Build financial projections, unit economics and revenue models.",
+                    "Analyse customer acquisition costs, operating expenses and profitability.",
+                    "Develop fundraising strategy, scalability plans and investor presentations.",
+                    "Evaluate supply-chain costs and commercial deployment feasibility."
+                ],
+                "other_venture": "Co-founder of ReWorth, where he built the supply model that pools flower waste across temples and routes each grade to a buyer.",
+                "photo_description": "Crouching behind purple lupin flowers by a lake.",
+                "public_link": "https://www.linkedin.com/in/veer-patel-445280384",
+                "source": "https://mrveer-101.github.io/ReWorth/founders.html"
+            }
+        ],
+        "coach": {
+            "name": "Kavita Jalan",
+            "role": "Team coach",
+            "photo": null
+        },
+        "privacy_rule": "Never publish phone numbers, home addresses, birthdays or personal email addresses of any team member. All are under 18. This includes the emails listed on the ReWorth site.",
+        "reworth": {
+            "what": "ReWorth: a venture by Veer Patel, Amanat Parekh and Arjun Bhandari, three high school students in Ahmedabad, that collects temple flower waste and routes graded material to businesses. Building since 2026.",
+            "recognition_claimed_on_its_site": [
+                "Eureka! Junior 2026 finalist",
+                "SBI Ideathon top 2%"
+            ],
+            "source": "https://mrveer-101.github.io/ReWorth/index.html",
+            "rule": "Mention ReWorth only as a one-line credential in the three founding members' bios, linked to its site. Do not mix ReWorth recognition into SkyRelief honours."
+        }
+    },
+    "honours": [
+        {
+            "id": "crest-gold",
+            "name": "CREST Gold Award",
+            "issuer": "CREST Awards (British Science Association)",
+            "project_code": "GO-0000013393",
+            "for": "SkyRelief - An Autonomous dual drone aerial payload delivery system",
+            "recipients": [
+                "Aarav Jalan",
+                "Abhinav Patro"
+            ],
+            "assessor_quote": "An exemplary project, well supported by a very wide range of evidential sources!",
+            "assessor_quote_attribution": "CREST Gold assessor",
+            "proof": "assets/evidence/crest-email.png",
+            "year": "TODO: confirm award date (email received in 2026)",
+            "do_not_call_it": [
+                "CREST Gold Award for Innovation",
+                "Award for breakthrough autonomous navigation"
+            ]
+        },
+        {
+            "id": "conrad-innovation-stage",
+            "name": "Conrad Challenge 2026-27, advanced to the Innovation Stage",
+            "issuer": "Space Center Houston, Conrad Challenge (presented by Equinor)",
+            "entry_name": "Skylab Dynamics",
+            "category": "Aerospace and Aviation",
+            "proof": "assets/evidence/conrad-email.png",
+            "do_not_call_it": [
+                "Conrad finalist",
+                "Conrad winner"
+            ]
+        },
+        {
+            "id": "iris",
+            "name": "IRIS National Fair submission",
+            "status": "TODO: confirm year and outcome before publishing. Until confirmed, list only as 'Submitted to IRIS National Fair'.",
+            "proof": "TODO"
+        }
+    ],
+    "work_log": {
+        "source": "data/build-log.csv (CREST Gold Gantt chart)",
+        "first_entry": "2024-08-02",
+        "last_entry": "2025-08-28",
+        "sessions": 63,
+        "hours_aarav": 113.5,
+        "hours_abhinav": 117.5,
+        "hours_total": 231
+    },
+    "test_results": {
+        "delivery_test_flights": 20,
+        "successful_deliveries": 19,
+        "success_rate_percent": 95,
+        "definition": "A delivery counts as successful when the payload was released by the servo latch and landed in the target zone. TODO founders: confirm this definition and the size of the target zone.",
+        "drop_error": {
+            "source": "data/drop-error.csv",
+            "summary": "Mean horizontal drop error grows from 0.6 m at a 1 m release height to 5.8 m at 15 m.",
+            "label_on_site": "drop error (distance from target)",
+            "never_call_it": [
+                "GPS precision",
+                "GPS accuracy",
+                "0.6 m accuracy"
+            ]
+        },
+        "gps_satellites_locked": 11,
+        "battery_used_delivery": "2200 mAh LiPo",
+        "battery_used_scout": "1100 mAh LiPo",
+        "test_cutoff": "Flights were stopped at 25% battery to avoid emergency landings."
+    },
+    "hardware": {
+        "delivery_drone": [
+            "F450 quadcopter frame (red and white arms)",
+            "Pixhawk 2.4.8 flight controller running ArduPilot, set up in Mission Planner",
+            "920 KV brushless motors with 10 x 4.5 propellers",
+            "30 A ESCs on a power distribution board",
+            "u-blox NEO-M8N GPS with compass",
+            "3DR telemetry radio (air and ground modules)",
+            "FlySky FS-i6 transmitter and FS-iA6B receiver",
+            "LiDAR rangefinder on the TELEM port for obstacle distance",
+            "Caddx Ant FPV camera powered by a 5 V 3 A UBEC, viewed in Emax analogue goggles",
+            "Tower Pro MG90S micro servo driving a sliding latch rod that releases the payload",
+            "Onboard buzzer and arming safety switch"
+        ],
+        "scout_drone": [
+            "Carbon-fibre ducted frame",
+            "GHF411 PRO-BMI 40 A F4 2-6S all-in-one flight controller, configured in Betaflight",
+            "FT Gremlin 1104 5400 KV motors with 2.5 x 2.5 x 3 propellers",
+            "R81 receiver bound to a Radiomaster Zorro 4-in-1 2.4 GHz transmitter",
+            "LiDAR module on a UART port for ground distance",
+            "FPV camera and video transmitter for live terrain view",
+            "Flown manually by a pilot for reconnaissance"
+        ]
+    },
+    "limits": [
+        "Flight time drops as payload weight rises.",
+        "Wind, rain and poor visibility affect stability, LiDAR and video.",
+        "GPS position drifts near hills and under trees.",
+        "Payloads are light: small medical or relief packages only.",
+        "The scout drone needs a skilled pilot, which slows missions down."
+    ],
+    "next_generation_designs": [
+        {
+            "name": "Frame-fresh release interlock",
+            "status": "Design. Not yet built.",
+            "summary": "A separate microcontroller powers the release only when an operator approval is valid, the scene-check frame is under about 250 ms old, and the drone is steady inside the drop circle. Any failure means the payload stays on board."
+        },
+        {
+            "name": "Single-use, energy-limited release",
+            "status": "Design. Not yet built.",
+            "summary": "A supercapacitor holds enough energy for one burn-wire cut only, and recharging is blocked in the air, so a second accidental drop is physically impossible until a ground reset."
+        }
+    ],
+    "excluded_until_proven": {
+        "_rule": "These claims appear in older drafts or decks. Do NOT put any of them on the site, in metadata, alt text, OG images or schema.org markup.",
+        "items": [
+            "Letters of intent from industry or NGOs (none received yet)",
+            "Validation by professors (none documented yet)",
+            "Media coverage (none documented yet)",
+            "Patents filed (none filed yet)",
+            "Real-world or disaster missions (all flights so far were tests)",
+            "Instagram follower counts",
+            "Thrust, efficiency (g/W) and thrust-to-weight figures (report versions disagree; being re-measured)",
+            "Flight time at payloads above 500 g (thrust-to-weight data says these loads cannot be lifted)",
+            "'95% surpasses industry standards by 10%' or any benchmark comparison",
+            "'500-700 rescuers die every year' or any casualty statistic without a linked primary source",
+            "TRL 6, 'GPS-denied', 'dark and foggy missions', 'court-admissible', 'zero risk', '$100M+ market', '72 hours', '$20,000 per day', '40x cheaper', 'Truth API'",
+            "The 83.3% accuracy, confusion matrix and baseline comparison table in the IRIS feedback notes (they are example numbers, not results)",
+            "Any reference to 'MIT SURF', 'MIT Aerospace Lab 2022', 'DJI Research Labs 2023' or 'OpenAI 2025' papers",
+            "Stock drone photos from the old slide decks (DJI Mavic, white generic drone, Shutterstock 'Thank you' image)"
+        ]
+    }
+}

@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import CopyButton from '../components/CopyButton.astro';
+import '../styles/components/presskit.css';
+import { facts } from '../lib/site';
+import fs from 'node:fs';
+import path from 'node:path';
+import fullSvg from '../assets/brand/skylab-logo-full.svg?raw';
+import markSvg from '../assets/brand/skylab-mark.svg?raw';
+
+const pub = (p: string) => path.join(process.cwd(), 'public', p);
+/** "245 KB" or "1.2 MB" for a file in public/, or null if the build hasn't made it. */
+function size(p: string): string | null {
+  try {
+    const b = fs.statSync(pub(p)).size;
+    return b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+  } catch { return null; }
+}
+const t = facts.test_results;
+const [aarav, abhinav] = facts.people.founders;
+const brief = 'SkyRelief Sentinel Innovation Brief (verified).pdf';
+
+const desc50 = 'SkyRelief Sentinel is a two-drone disaster-relief delivery system built by Skylab Dynamics, a student team in Ahmedabad, India. A scout drone streams the drop zone to an operator, who approves the drop before a delivery drone flies supplies in. The project earned a CREST Gold Award.';
+const desc150 = `SkyRelief Sentinel is a two-drone disaster-relief delivery system built by Skylab Dynamics, a student team in Ahmedabad, India. A scout drone, a ducted quadcopter flown by a pilot, streams live video and LiDAR distance from the drop zone to a ground station. An operator checks the zone and approves or aborts the drop. The delivery drone, an F450 quadcopter running ArduPilot, flies to the approved point on GPS and releases the package with a servo-driven latch. In ${t.delivery_test_flights} delivery test flights, the payload released and landed in the target zone ${t.successful_deliveries} times. Mean drop error grows from 0.6 m at a 1 m release height to 5.8 m at 15 m. Founders ${aarav.name} and ${abhinav.name} logged ${facts.work_log.hours_total} hours building and testing the prototype and earned a CREST Gold Award. Skylab Dynamics has advanced to the Innovation Stage of the Conrad Challenge 2026-27 and is looking for partners to host supervised trials.`;
+
+const logoFiles = [
+  { file: 'skylab-logo-full.svg', desc: 'Full logo, SVG. Takes the colour of the surrounding text, so it works on any background.', svg: fullSvg },
+  { file: 'skylab-mark.svg', desc: 'Mark only, SVG, without the lettering. Use it below 96 px wide.', svg: markSvg },
+  { file: 'skylab-logo-full-navy-1024.png', desc: 'Full logo, navy, for light backgrounds, 1024 px PNG.' },
+  { file: 'skylab-logo-full-navy-512.png', desc: 'Full logo, navy, for light backgrounds, 512 px PNG.' },
+  { file: 'skylab-logo-full-reversed-1024.png', desc: 'Full logo, off-white, for dark backgrounds, 1024 px PNG.' },
+  { file: 'skylab-logo-full-reversed-512.png', desc: 'Full logo, off-white, for dark backgrounds, 512 px PNG.' },
+  { file: 'skylab-mark-navy-1024.png', desc: 'Mark only, navy, for light backgrounds, 1024 px PNG.' },
+  { file: 'skylab-mark-navy-512.png', desc: 'Mark only, navy, for light backgrounds, 512 px PNG.' },
+  { file: 'skylab-mark-reversed-1024.png', desc: 'Mark only, off-white, for dark backgrounds, 1024 px PNG.' },
+  { file: 'skylab-mark-reversed-512.png', desc: 'Mark only, off-white, for dark backgrounds, 512 px PNG.' },
+].map((f) => ({ ...f, href: `/brand/${f.file}`, size: size(`brand/${f.file}`) }));
+
+const people = [...facts.people.founders, ...facts.people.founding_members].map((p) => {
+  const file = p.photo.split('/').pop()!;
+  return { name: p.name, href: `/press-kit/team/${file}`, size: size(`press-kit/team/${file}`) };
+});
+const sets = [
+  { href: '/press-kit/skylab-team-photos.zip', title: 'Team photo set', desc: `Portraits of ${people.map((p) => p.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}, as JPEG files.` },
+  { href: '/press-kit/skyrelief-hardware-photos.zip', title: 'Hardware photo set', desc: 'The delivery drone, the scout drone, the latch, the CAD model, the hand-drawn wiring diagram, the parts before assembly and photos from the build, as JPEG files.' },
+  { href: '/press-kit/skylab-logo-files.zip', title: 'All logo files', desc: 'Every SVG and PNG below in one ZIP file.' },
+].map((s) => ({ ...s, size: size(s.href) }));
+---
+<Base
+  title="Press kit | SkyRelief Sentinel"
+  description="Logo files, photos, the one-page brief and short descriptions of SkyRelief Sentinel by Skylab Dynamics, ready to download or copy."
+  og="press-kit"
+>
+  <section class="band deco-band" aria-labelledby="press-h">
+    <div class="wrap">
+      <div class="deco-frame">
+        <svg class="deco-corner tl" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M1 47V1h46M7 47V7h40M13 13h10M13 13v10M19 19h4v4h-4z" /></svg>
+        <svg class="deco-corner tr" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M1 47V1h46M7 47V7h40M13 13h10M13 13v10M19 19h4v4h-4z" /></svg>
+        <svg class="deco-corner bl" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M1 47V1h46M7 47V7h40M13 13h10M13 13v10M19 19h4v4h-4z" /></svg>
+        <svg class="deco-corner br" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M1 47V1h46M7 47V7h40M13 13h10M13 13v10M19 19h4v4h-4z" /></svg>
+        <div class="deco-logo"><Logo variant="full" width={220} decorative={false} label="Skylab Dynamics logo" /></div>
+        <h1 id="press-h" class="deco-title">Press kit</h1>
+        <p class="deco-sub">SkyRelief Sentinel, a project by Skylab Dynamics</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--alt" aria-labelledby="brief-h">
+    <div class="wrap grid">
+      <div class="c1-8 band-head">
+        <h2 id="brief-h">The one-page brief.</h2>
+        <p>
+          <a href={encodeURI(`/docs/${brief}`)} download>Download the innovation brief</a>
+          {size(`docs/${brief}`) && <span class="mono pk-size"> (PDF, {size(`docs/${brief}`)})</span>}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="desc-h">
+    <div class="wrap grid">
+      <div class="c1-8 band-head">
+        <h2 id="desc-h">Descriptions to copy.</h2>
+        <div class="pk-desc">
+          <h3>50 words</h3>
+          <p id="desc-50">{desc50}</p>
+          <CopyButton target="#desc-50" label="Copy 50-word description" />
+        </div>
+        <div class="pk-desc">
+          <h3>150 words</h3>
+          <p id="desc-150">{desc150}</p>
+          <CopyButton target="#desc-150" label="Copy 150-word description" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--alt" id="logo-files" aria-labelledby="logo-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="c1-8 band-head">
+          <h2 id="logo-h">Logo files.</h2>
+          <p>Leave clear space of at least a quarter of the mark's width on every side. Below 96 px wide, use the mark on its own; never show the mark below 20 px. Use navy on light backgrounds and off-white on dark ones. Don't add glows, gradients, outlines or shadows, and don't put the logo on a cream background.</p>
+        </div>
+      </div>
+      <ul class="pk-list" role="list">
+        {logoFiles.map((f) => (
+          <li>
+            <div class="pk-item">
+              <a href={f.href} download>{f.file}</a>
+              {f.size && <span class="mono pk-size">{f.size}</span>}
+              <p>{f.desc}</p>
+            </div>
+            {f.svg && <CopyButton text={f.svg.trim()} label="Copy SVG code" />}
+          </li>
+        ))}
+        <li>
+          <div class="pk-item">
+            <a href="/press-kit/original-artwork.png" download>original-artwork.png</a>
+            {size('press-kit/original-artwork.png') && <span class="mono pk-size">{size('press-kit/original-artwork.png')}</span>}
+            <p>The original logo artwork on its original background, 480 px PNG. For reference only; use the files above.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="photos-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="c1-8 band-head">
+          <h2 id="photos-h">Photos.</h2>
+          <p>Please credit Skylab Dynamics when you use these photos.</p>
+        </div>
+      </div>
+      <ul class="pk-list" role="list">
+        {sets.map((s) => (
+          <li>
+            <div class="pk-item">
+              <a href={s.href} download>{s.title}</a>
+              {s.size && <span class="mono pk-size">ZIP, {s.size}</span>}
+              <p>{s.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <h3 class="pk-sub">Individual portraits</h3>
+      <ul class="pk-people" role="list">
+        {people.map((p) => (
+          <li><a href={p.href} download>{p.name}</a>{p.size && <span class="mono pk-size"> JPEG, {p.size}</span>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

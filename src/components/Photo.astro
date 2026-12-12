@@ -1,0 +1,44 @@
+---
+// Responsive photo: AVIF + WebP + JPEG/PNG fallback, explicit width/height, `sizes`,
+// and a blur-up placeholder (a 16 px image inlined as the background) that the photo fades over.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { lqip } from '../lib/lqip';
+
+interface Props {
+  src: string; // path inside src/assets, e.g. "photos/drone-built.jpg"
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+  position?: string;
+  class?: string;
+  style?: string;
+  ratio?: string; // CSS aspect-ratio for the frame, e.g. "4 / 5"
+  [key: `data-${string}`]: string | undefined;
+}
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,jpeg,png}', { eager: true });
+const { src, alt, sizes, widths = [360, 640, 960, 1280, 1800], priority = false, position, class: cls = '', style = '', ratio, ...rest } = Astro.props;
+const mod = images[`/src/assets/${src}`];
+if (!mod) throw new Error(`Photo: no image at src/assets/${src}`);
+const meta = mod.default;
+const usable = widths.filter((w) => w <= meta.width);
+if (!usable.includes(meta.width) && (usable.length === 0 || usable[usable.length - 1] < meta.width)) usable.push(meta.width);
+const placeholder = await lqip(src);
+const isPng = src.endsWith('.png');
+const frameStyle = [`background-image:url(${placeholder})`, ratio ? `aspect-ratio:${ratio}` : '', style].filter(Boolean).join(';');
+---
+<div class:list={['photo', cls]} style={frameStyle} {...rest}>
+  <Picture
+    src={meta}
+    alt={alt}
+    widths={usable}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat={isPng ? 'png' : 'jpg'}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : undefined}
+    style={position ? `object-position:${position}` : undefined}
+  />
+</div>

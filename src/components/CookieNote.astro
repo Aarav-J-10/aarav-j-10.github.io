@@ -1,0 +1,23 @@
+<div class="cookie-note" role="region" aria-label="Cookie note" hidden data-cookie-note>
+  <p>We don't use tracking cookies. We count visits anonymously.</p>
+  <div class="cookie-actions">
+    <button type="button" class="ctl" data-cookie-ok>OK</button>
+    <a class="ctl" href="/privacy">Privacy</a>
+  </div>
+</div>
+<style is:global>
+  .cookie-note {
+    position: fixed; z-index: 39; inset-inline-start: 20px; inset-block-end: calc(20px + env(safe-area-inset-bottom));
+    max-inline-size: 380px; padding: 14px 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: .9375rem;
+  }
+  .cookie-note[hidden] { display: none; }
+  .cookie-note p { flex: 1 1 200px; }
+  .cookie-actions { display: flex; gap: 8px; }
+  /* Never cover the floating contact button: on narrow screens sit above it, full width. */
+  @media (max-width: 640px) {
+    .cookie-note { inset-inline: 16px; max-inline-size: none; inset-block-end: calc(20px + 56px + 12px + env(safe-area-inset-bottom)); }
+    body.to-top-visible .cookie-note { inset-block-end: calc(20px + 56px + 12px + 44px + 12px + env(safe-area-inset-bottom)); }
+  }
+  @media (min-width: 641px) { .cookie-note { max-inline-size: min(380px, calc(100vw - 140px)); } }
+</style>

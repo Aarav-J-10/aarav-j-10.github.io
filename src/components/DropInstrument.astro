@@ -1,0 +1,46 @@
+---
+import '../styles/components/charts.css';
+import { dropPoints } from '../lib/data';
+import { scatterSvg, dropLineSvg } from '../lib/staticCharts';
+const d5 = dropPoints.find((d) => d.height === 5)!;
+---
+<div class="drop" data-exhibit="drop" data-margin="600px" data-points={JSON.stringify(dropPoints)}>
+  <h3 class="drop-h">Release low, land close.</h3>
+  <div class="drop-grid">
+    <div class="drop-stage">
+      <div class="chart3d-frame" data-frame>
+        <div class="chart3d-poster" data-poster>
+          <Fragment set:html={scatterSvg(5)} />
+          <div class="poster-progress" aria-hidden="true"><span data-progress></span></div>
+        </div>
+        <div class="chart3d-gl" data-gl hidden></div>
+        <div class="chart3d-labels" data-labels aria-hidden="true"></div>
+        <p class="viewer-hint" hidden data-hint aria-hidden="true"></p>
+        <div class="viewer-off" hidden data-off>
+          <p>3D view is off on this connection.</p>
+          <button type="button" class="ctl" data-load-anyway>Load 3D anyway</button>
+        </div>
+      </div>
+      <div class="chart-controls js-only" data-controls>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" class="ctl" data-view="three">Three-quarter</button>
+          <button type="button" class="ctl" data-view="side">Side</button>
+          <button type="button" class="ctl" data-view="top">Top</button>
+        </div>
+        <button type="button" class="ctl" aria-pressed="false" data-table-toggle aria-controls="drop-table">Show as table</button>
+      </div>
+      <p class="note">Mean errors are measured. Individual landing points are simulated from those means.</p>
+    </div>
+    <div class="drop-side">
+      <label class="vc-label js-only" for="drop-height">Release height</label>
+      <input type="range" id="drop-height" min="0" max={dropPoints.length - 1} step="1" value="2" data-height aria-valuetext="5 m" class="js-only" />
+      <p class="drop-readout mono-readout" aria-live="polite" data-readout>Release height {d5.height} m, mean drop error {d5.error} m</p>
+      <div class="drop-line" data-line><Fragment set:html={dropLineSvg(5)} /></div>
+    </div>
+  </div>
+  <table class="data-table is-collapsed" id="drop-table" data-table>
+    <caption>Measured mean horizontal drop error at each release height</caption>
+    <thead><tr><th scope="col">Release height (m)</th><th scope="col">Mean drop error (m)</th></tr></thead>
+    <tbody>{dropPoints.map((d) => <tr><td>{d.height}</td><td>{d.error}</td></tr>)}</tbody>
+  </table>
+</div>

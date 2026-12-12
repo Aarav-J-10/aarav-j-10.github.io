@@ -1,0 +1,41 @@
+.proof { padding-block: clamp(36px, 5vw, 64px); }
+.proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-block-start: 1px solid var(--line); }
+.proof-grid > li { border-block-end: 1px solid var(--line); }
+.proof-grid > li:nth-child(odd) { border-inline-end: 1px solid var(--line); }
+.proof-grid > li:last-child { grid-column: 1 / -1; border-inline-end: 0; }
+@media (min-width: 960px) {
+  .proof-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); border-block-end: 1px solid var(--line); }
+  .proof-grid > li { border-block-end: 0; border-inline-end: 1px solid var(--line); }
+  .proof-grid > li:nth-child(odd) { border-inline-end: 1px solid var(--line); }
+  .proof-grid > li:last-child { grid-column: auto; border-inline-end: 0; }
+}
+.proof-cell {
+  display: flex; flex-direction: column; gap: 10px; block-size: 100%;
+  padding: 20px clamp(10px, 1.6vw, 20px) 22px; text-decoration: none; color: var(--ink);
+  transition: background-color var(--t-hover) var(--ease);
+}
+@media (hover: hover) { .proof-cell:hover { background: var(--bg); } .proof-cell:hover .proof-label { text-decoration: underline; } }
+.flap {
+  display: flex; flex-wrap: wrap; column-gap: .32em; row-gap: .12em; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.08; color: var(--signal);
+  letter-spacing: .02em; direction: ltr; unicode-bidi: isolate;
+}
+.flap-word { display: inline-flex; white-space: nowrap; }
+.proof-label { font-size: .9375rem; line-height: 1.4; color: var(--ink); } /* on --bg-2, labels use --ink */
+
+/* Split-flap characters, built by the exhibit script */
+.flap-ch { position: relative; display: inline-block; inline-size: .62em; block-size: 1.08em; perspective: 300px; text-align: center; }
+.flap-ch > span {
+  position: absolute; inset-inline: 0; block-size: 50%; overflow: hidden; backface-visibility: hidden;
+  background: color-mix(in oklab, var(--bg) 70%, var(--bg-2)); border-radius: 3px;
+}
+.flap-ch > span > i { display: block; block-size: 200%; line-height: 1.08em; font-style: normal; }
+.flap-ch .top, .flap-ch .flip-top { inset-block-start: 0; }
+.flap-ch .bottom, .flap-ch .flip-bottom { inset-block-end: 0; }
+.flap-ch .bottom > i, .flap-ch .flip-bottom > i { transform: translateY(-50%); }
+.flap-ch .flip-top { transform-origin: 50% 100%; z-index: 2; }
+.flap-ch .flip-bottom { transform-origin: 50% 0; transform: rotateX(90deg); z-index: 2; }
+.flap-ch.is-flipping .flip-top { animation: flap-top 20ms linear forwards; }
+.flap-ch.is-flipping .flip-bottom { animation: flap-bottom 20ms linear 20ms forwards; }
+@keyframes flap-top { to { transform: rotateX(-90deg); } }
+@keyframes flap-bottom { to { transform: rotateX(0); } }
+@media (max-width: 400px) { .flap { font-size: 1.5rem; } }

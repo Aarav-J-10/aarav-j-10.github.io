@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import AsciiDrone from '../components/AsciiDrone.astro';
+---
+<Base title="Page not found | SkyRelief Sentinel" description="This page doesn't exist. Go back to the SkyRelief Sentinel home page or the evidence locker." og="home">
+  <section class="band lost" aria-labelledby="lost-h">
+    <div class="wrap lost-inner">
+      <Logo variant="mark" width={48} class="lost-mark" />
+      <AsciiDrone tilted />
+      <h1 id="lost-h">Page not found.</h1>
+      <p>This page lost GPS lock. Our drones have a buzzer for that; this page doesn't.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">Go to the home page</a>
+        <a class="btn btn--secondary" href="/evidence">Open the evidence locker</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .lost-inner { display: grid; justify-items: center; text-align: center; gap: 16px; }
+  .lost-mark { color: var(--ink-2); inline-size: 48px; block-size: auto; margin-block-end: 8px; }
+  .lost h1 { font-size: clamp(36px, 5vw, 64px); }
+  .lost p { max-inline-size: 48ch; }
+  .lost .btn-row { justify-content: center; }
+</style>

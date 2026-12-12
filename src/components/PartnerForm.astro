@@ -1,0 +1,161 @@
+---
+// Neo-brutalist partner enquiry form (MASTER_PROMPT Part H). Formspree endpoint from
+// PUBLIC_FORMSPREE_ENDPOINT; without it the form renders disabled and says so.
+import '../styles/components/form.css';
+import Icon from './Icon.astro';
+import CopyButton from './CopyButton.astro';
+import Todo from './Todo.astro';
+import { TEAM_EMAIL, FORMSPREE_ENDPOINT } from '../lib/site';
+
+const enabled = Boolean(FORMSPREE_ENDPOINT);
+const interests = ['Hosting a supervised trial', 'Writing a letter of support', 'Reviewing the design', 'Media enquiry', 'Something else'];
+const orgTypes = ['Disaster-response agency', 'NGO', 'Hospital', 'University or research lab', 'Company', 'Media', 'Other'];
+const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref', 'referrer', 'landing_page'];
+---
+<section class="band band--alt" id="form" aria-labelledby="form-h">
+  <div class="wrap grid">
+    <div class="c1-8 pf-col">
+      <h2 id="form-h">Send us an enquiry.</h2>
+      <p>It takes about two minutes.</p>
+
+      {!enabled && (
+        <div class="pf-banner pf-banner--info" role="note">
+          <p>Our enquiry inbox isn't connected yet.{TEAM_EMAIL && <> Email us at <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>.</>}</p>
+          {!TEAM_EMAIL && <Todo what="team email address (hello@<domain>) for the partner form fallback" />}
+          <Todo what="PUBLIC_FORMSPREE_ENDPOINT so the partner form can send" />
+        </div>
+      )}
+
+      {enabled && (
+        <p class="no-js-only pf-nojs">
+          {TEAM_EMAIL ? <>The form needs JavaScript. You can also email us at <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>.</> : <>The form needs JavaScript.</>}
+        </p>
+      )}
+
+      <div class="pf-shell" data-exhibit="form" data-eager data-endpoint={FORMSPREE_ENDPOINT ?? ''} data-email={TEAM_EMAIL ?? ''}>
+        <p class="pf-draft" hidden data-draft-note>
+          Draft restored. <button type="button" class="linklike" data-draft-clear>Clear</button>
+        </p>
+
+        <div class="pf-summary" hidden tabindex="-1" data-summary aria-labelledby="pf-summary-h">
+          <h3 id="pf-summary-h" data-summary-h>There is a problem with your enquiry</h3>
+          <ul data-summary-list></ul>
+        </div>
+
+        <form class="pf" action={FORMSPREE_ENDPOINT ?? undefined} method="post" novalidate data-partner-form accept-charset="UTF-8">
+          <fieldset disabled={!enabled}>
+            <legend class="visually-hidden">Partner enquiry</legend>
+
+            <div class="pf-field" data-field="name">
+              <label for="pf-name">Your name</label>
+              <input id="pf-name" name="name" type="text" autocomplete="name" required maxlength="400" aria-describedby="pf-name-err" />
+              <p class="pf-err" id="pf-name-err" hidden><Icon name="circle-alert" size={18} /><span></span></p>
+            </div>
+
+            <div class="pf-field" data-field="organisation">
+              <label for="pf-org">Organisation</label>
+              <input id="pf-org" name="organisation" type="text" autocomplete="organization" required maxlength="600" aria-describedby="pf-org-err" />
+              <p class="pf-err" id="pf-org-err" hidden><Icon name="circle-alert" size={18} /><span></span></p>
+            </div>
+
+            <div class="pf-field" data-field="role">
+              <label for="pf-role">Your role <span class="pf-opt">(optional)</span></label>
+              <input id="pf-role" name="role" type="text" autocomplete="organization-title" maxlength="400" aria-describedby="pf-role-err" />
+              <p class="pf-err" id="pf-role-err" hidden><Icon name="circle-alert" size={18} /><span></span></p>
+            </div>
+
+            <div class="pf-field" data-field="email">
+              <label for="pf-email">Email</label>
+              <input id="pf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="600" spellcheck="false" aria-describedby="pf-email-help pf-email-err" />
+              <p class="pf-help" id="pf-email-help">We only use it to reply to this enquiry.</p>
+              <p class="pf-err" id="pf-email-err" hidden><Icon name="circle-alert" size={18} /><span></span></p>
+            </div>
+
+            <div class="pf-field" data-field="interest">
+              <label for="pf-interest">I'm interested in</label>
+              <select id="pf-interest" name="interest" required aria-describedby="pf-interest-err">
+                <option value="">Choose one</option>
+                {interests.map((o) => <option value={o}>{o}</option>)}
+              </select>
+              <p class="pf-err" id="pf-interest-err" hidden><Icon name="circle-alert" size={18} /><span></span></p>
+            </div>
+
+            <div class="pf-field" data-field="org_type">
+              <label for="pf-orgtype">Organisation type <span class="pf-opt">(optional)</span></label>
+              <select id="pf-orgtype" name="org_type">
+                <option value="">Choose one</option>
+                {orgTypes.map((o) => <option value={o}>{o}</option>)}
+              </select>
+            </div>
+
+            <div class="pf-field" data-field="message">
+              <label for="pf-message">Message</label>
+              <textarea id="pf-message" name="message" rows="6" required aria-describedby="pf-message-help pf-message-count pf-message-err"></textarea>
+              <p class="pf-help" id="pf-message-help">Tell us who you are, where you work and how you'd like to help. 20 to 2,000 characters.</p>
+              <p class="pf-count mono" id="pf-message-count" data-count>0 / 2,000</p>
+              <p class="pf-err" id="pf-message-err" hidden><Icon name="circle-alert" size={18} /><span></span></p>
+            </div>
+
+            <div class="pf-field pf-field--check" data-field="consent">
+              <input id="pf-consent" name="consent" type="checkbox" value="yes" required aria-describedby="pf-consent-err" />
+              <label for="pf-consent">Skylab Dynamics can reply to me by email about this enquiry.</label>
+              <p class="pf-err" id="pf-consent-err" hidden><Icon name="circle-alert" size={18} /><span></span></p>
+            </div>
+
+            <div class="pf-hp" aria-hidden="true">
+              <label for="pf-website">Website</label>
+              <input id="pf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            {utmKeys.map((k) => <input type="hidden" name={k} value="" data-utm={k} />)}
+            <input type="hidden" name="_subject" value="SkyRelief Sentinel partner enquiry" />
+
+            <div class="pf-banner pf-banner--error" hidden data-send-error role="alert">
+              <p data-send-error-text>Your enquiry didn't send. Your answers are still here. Check your connection and try again{TEAM_EMAIL ? <>, or email us at {TEAM_EMAIL}</> : null}.</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn--secondary btn--small" data-retry>Try again</button>
+                {TEAM_EMAIL && <CopyButton text={TEAM_EMAIL} label="Copy email" />}
+              </div>
+            </div>
+            <div class="pf-banner pf-banner--error" hidden data-offline role="alert">
+              <p>You're offline. We'll keep your answers here until you're back.</p>
+            </div>
+
+            <button type="submit" class="pf-submit" data-submit><span data-submit-label>Send enquiry</span></button>
+          </fieldset>
+        </form>
+
+        <div class="pf-success" hidden data-success>
+          <h2 tabindex="-1" data-success-h>Thanks, <span data-first-name></span>. Your enquiry is with us.</h2>
+          <p>We reply within 3 working days{TEAM_EMAIL ? <> from {TEAM_EMAIL}</> : null}. Check your spam folder if you don't see it.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" data-again>Send another enquiry</button>
+            <a class="btn btn--secondary" href="/evidence">Back to the evidence</a>
+          </div>
+        </div>
+
+        <dialog class="modal" aria-labelledby="pf-confirm-h" data-confirm>
+          <h2 id="pf-confirm-h">Send this enquiry to Skylab Dynamics?</h2>
+          <dl class="pf-review">
+            <div><dt>Name</dt><dd data-review="name"></dd></div>
+            <div><dt>Organisation</dt><dd data-review="organisation"></dd></div>
+            <div><dt>Interested in</dt><dd data-review="interest"></dd></div>
+            <div><dt>Message</dt><dd data-review="message"></dd></div>
+          </dl>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" data-confirm-send>Send enquiry</button>
+            <button type="button" class="btn btn--secondary" data-confirm-edit>Edit</button>
+          </div>
+        </dialog>
+
+        <dialog class="modal" aria-labelledby="pf-clear-h" data-clear-confirm>
+          <h2 id="pf-clear-h">Clear your draft?</h2>
+          <p>This empties every field. It can't be undone.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" data-clear-yes>Clear draft</button>
+            <button type="button" class="btn btn--secondary" data-clear-no>Keep it</button>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </div>
+</section>

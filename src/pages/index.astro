@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import SplitFlap from '../components/SplitFlap.astro';
+import IsoSystem from '../components/IsoSystem.astro';
+import MissionSim from '../components/MissionSim.astro';
+import Blueprint from '../components/Blueprint.astro';
+import DroneViewer from '../components/DroneViewer.astro';
+import Photo from '../components/Photo.astro';
+import DropInstrument from '../components/DropInstrument.astro';
+import FailureComic from '../components/FailureComic.astro';
+import BuildHistory from '../components/BuildHistory.astro';
+import Workshop from '../components/Workshop.astro';
+import Honours from '../components/Honours.astro';
+import Team from '../components/Team.astro';
+import Validation from '../components/Validation.astro';
+import PartnerBand from '../components/PartnerBand.astro';
+import FAQ from '../components/FAQ.astro';
+import VhsTapes from '../components/VhsTapes.astro';
+import Todo from '../components/Todo.astro';
+import { facts } from '../lib/site';
+import { evidenceById } from '../lib/data';
+import videos from '../data/videos.json';
+
+const t = facts.test_results;
+const row = [
+  { src: 'photos/cad.jpg', e: evidenceById('cad')!, cap: 'Latch support modelled in CAD, March 2025.' },
+  { src: 'photos/servo.jpg', e: evidenceById('servo')!, cap: 'Built latch: an MG90S servo slides a rod back to release the package.' },
+  { src: 'photos/scout.jpg', e: evidenceById('scout')!, cap: 'The scout drone: a ducted carbon-fibre quad, flown manually for reconnaissance.' },
+];
+---
+<Base
+  title="SkyRelief Sentinel: two-drone disaster-relief delivery"
+  description="A student-built two-drone system from Ahmedabad: a scout drone checks the drop zone, an operator approves, and a delivery drone flies the supplies in."
+  og="home"
+  schemaPersons
+>
+  <Hero />
+  <SplitFlap />
+
+  <section class="band" id="problem" aria-labelledby="problem-h">
+    <div class="wrap grid">
+      <div class="c1-7 band-head">
+        <h2 id="problem-h">When the road is gone, help waits on the other side.</h2>
+        <p>Floods and landslides in India regularly cut off villages from the roads that supplies arrive on. Helicopters are scarce and expensive, and sending responders across unstable ground puts more people at risk. Small drones can carry light, urgent supplies over the gap. The hard part is the drop zone: a patch that looked safe an hour ago may now be flooded, sloping or crowded.</p>
+        <Todo what="optional: one statistic with a linked primary source (NDMA, IMD or a named news report)" />
+      </div>
+    </div>
+  </section>
+
+  <IsoSystem />
+  <MissionSim />
+  <Blueprint />
+
+  <DroneViewer id="viewer" />
+  <section class="band band--alt photo-row-band" aria-label="Latch and scout photos">
+    <div class="wrap">
+      <ul class="photo-row" role="list">
+        {row.map((r) => (
+          <li>
+            <figure>
+              <button type="button" class="lightbox-trigger" data-exhibit="lightbox" data-lightbox-src={r.src} aria-label={`Enlarge: ${r.e.title}`}>
+                <Photo src={r.src} alt={r.e.alt} ratio="4 / 3" sizes="(min-width: 960px) 420px, 100vw" widths={[400, 776]} />
+              </button>
+              <figcaption>{r.cap}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="results" aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="c1-7 band-head">
+          <h2 id="results-h">What the tests showed.</h2>
+          <p>We flew {t.delivery_test_flights} delivery test flights. In {t.successful_deliveries} of them, the payload released and landed in the target zone. We also measured how far packages land from the target at different release heights. The lower the release, the closer the landing.</p>
+          <Todo what="definition and size of the 'target zone' in the 19/20 test" />
+        </div>
+      </div>
+      <DropInstrument />
+      <div class="grid limits">
+        <div class="c1-7">
+          <h3>What it can't do yet</h3>
+          <ul class="plain-list">{facts.limits.map((l) => <li>{l}</li>)}</ul>
+          <p>We are re-measuring thrust and endurance on a thrust stand before publishing those figures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {videos.length > 0 && <VhsTapes />}
+  <FailureComic />
+  <BuildHistory />
+  <Workshop />
+  <Honours />
+  <Team />
+  <Validation />
+  <PartnerBand />
+  <FAQ />
+</Base>
+<style is:global>
+  .photo-row-band { padding-block: 8px clamp(56px, 7vw, 96px); border-block-start: 0; }
+  .photo-row { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .photo-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .photo-row .photo img { aspect-ratio: 4 / 3; }
+  .lightbox-trigger { display: block; inline-size: 100%; padding: 0; border: 1px solid var(--line); background: none; cursor: zoom-in; }
+  @media (hover: hover) { .lightbox-trigger:hover { border-color: var(--ink); } }
+  .limits { margin-block-start: 56px; }
+  .limits h3 { margin-block-end: 12px; }
+  .limits p { margin-block-start: 16px; }
+</style>

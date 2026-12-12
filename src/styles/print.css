@@ -1,0 +1,36 @@
+/* Print: black on white, Archivo 11pt, no chrome, static exhibit images, URLs after links. */
+@media print {
+  :root, :root[data-theme] {
+    --bg: #fff; --bg-2: #fff; --line: #999; --ink: #000; --ink-2: #000; --signal: #000; --signal-ink: #fff;
+    --blueprint: #fff; --logo: #000; --brand-navy: #000;
+  }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  body { font-family: var(--font-sans); }
+  .site-header { position: static !important; background: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; }
+  .site-header nav, .header-actions, .menu-toggle, .mobile-sheet, .scroll-progress,
+  .footer-nav, .to-top, .fab, .contact-sheet, .cookie-note, .search-overlay, .skip-link,
+  canvas, .lens-canvas, .no-print, dialog, .viewer-controls, .viewer-panel .btn, .hotspots { display: none !important; }
+  /* The header mark prints in black. */
+  .site-header .brand { color: #000 !important; }
+  .site-header .brand svg { color: #000 !important; }
+  .print-only { display: block !important; }
+  .band { padding-block: 18pt; border: 0; background: #fff !important; }
+  h1 { font-size: 26pt; } h2 { font-size: 18pt; break-before: page; } h3 { font-size: 13pt; }
+  h1, h2, h3 { color: #000 !important; break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  img { break-inside: avoid; max-block-size: 9cm; inline-size: auto; }
+  .photo, figure { break-inside: avoid; background: none !important; }
+  .photo img, html.js .photo:not(.is-loaded) img { opacity: 1 !important; }
+  a.ext[href^="http"]::after, main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+  .card { border: 1px solid #999 !important; break-inside: avoid; }
+  .blueprint { background: #fff !important; color: #000 !important; }
+  .blueprint * { color: #000 !important; }
+  .blueprint .diagram img { filter: none !important; mix-blend-mode: normal !important; }
+  .mesh-band, .mesh-band::before { background: #fff !important; }
+  .holo-card .foil, .holo-card .shine { display: none !important; }
+  .evidence-table { inline-size: 100%; }
+  .evidence-table tr { display: table-row !important; }
+  .poster, .exhibit-static { display: block !important; }
+  .js-only { display: none !important; }
+  .todo { display: none !important; }
+}

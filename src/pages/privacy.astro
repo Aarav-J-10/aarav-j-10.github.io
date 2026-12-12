@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { TEAM_EMAIL, PLAUSIBLE_DOMAIN, FORMSPREE_ENDPOINT, facts } from '../lib/site';
+---
+<Base
+  title="Privacy | SkyRelief Sentinel"
+  description="What this site stores and why: no tracking cookies, cookieless visit counts, and enquiry emails used only to reply."
+  og="home"
+>
+  <section class="band page-head" aria-labelledby="privacy-h">
+    <div class="wrap grid">
+      <div class="c1-7 band-head prose">
+        <h1 id="privacy-h">Privacy.</h1>
+        <p class="lead">This site is run by {facts.project.team_name}, a student team. We collect as little as we can.</p>
+
+        <h2>Cookies</h2>
+        <p>We don't set any tracking cookies.</p>
+
+        <h2>Visit counts</h2>
+        <p>We count visits with Plausible Analytics, which works without cookies and doesn't collect personal data. It tells us how many people visited, which pages they read and which link brought them here, but not who they are.{!PLAUSIBLE_DOMAIN && ' Visit counting is switched off at the moment.'}</p>
+
+        <h2>The enquiry form</h2>
+        <p>Messages you send with the form on the partners page go to our team inbox through Formspree. We use them only to reply to you.{!FORMSPREE_ENDPOINT && ' The form is not connected yet, so nothing is sent at the moment.'}</p>
+
+        <h2>Which link brought you here</h2>
+        <p>If you arrive from a link with tracking tags (such as <code>utm_source</code>), we keep those tags in your browser's session storage only, so the form can tell us which link brought you. They are deleted when you close the tab.</p>
+
+        <h2>Settings stored in your browser</h2>
+        <p>Your theme choice and whether you've dismissed the cookie note are kept in your browser's local storage. A draft of the enquiry form is kept in session storage until you send it or close the tab. Clearing your browser data removes all of these.</p>
+
+        <h2>Deleting your data</h2>
+        {TEAM_EMAIL
+          ? <p>To ask us to delete an enquiry you sent, email <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>.</p>
+          : <Todo what="team email address for deletion requests on /privacy" />}
+      </div>
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .prose h2 { font-size: clamp(22px, 2.4vw, 30px); font-stretch: 100%; font-weight: 650; line-height: 1.15; margin-block-start: 40px; }
+  .prose h2 + p { margin-block-start: 10px; }
+</style>

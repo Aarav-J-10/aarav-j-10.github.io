@@ -1,0 +1,12 @@
+{
+  "_rule": "One hotspot per part in parts.json -> scout. See hotspots-delivery.json for the fields.",
+  "hotspots": [
+    { "part": "scout_frame", "node": "scout_frame", "offset": [38, -10, 38], "scan": [38, 6, 38] },
+    { "part": "scout_motors", "node": "scout_motor_4", "offset": [0, 0, 0], "scan": [38, 14, 38] },
+    { "part": "scout_fc", "node": "scout_fc", "offset": [0, 0, 0], "scan": [0, 10, 0] },
+    { "part": "scout_rx", "node": "scout_rx", "offset": [0, -20, 12], "scan": [-6, 12, -10] },
+    { "part": "scout_fpv", "node": "scout_fpv", "offset": [0, 0, 0], "scan": [0, 22, 20] },
+    { "part": "scout_lidar", "node": "scout_lidar", "offset": [0, -10, 0], "scan": [0, -10, -6] },
+    { "part": "scout_xt30", "node": "scout_xt30", "offset": [0, 0, 0], "scan": [0, 6, -38] }
+  ]
+}

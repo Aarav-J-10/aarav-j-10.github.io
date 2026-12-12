@@ -1,0 +1,53 @@
+/* Data exhibits: drop-error cone and the session skyline, plus their static SVG states. */
+.drop { margin-block-start: 48px; }
+.drop-h { margin-block-end: 18px; font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-stretch: 112%; font-weight: 750; }
+.drop-grid { display: grid; gap: 24px var(--col-gap); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1024px) { .drop-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); } }
+.chart3d-frame { inline-size: 100%; position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); aspect-ratio: 4 / 3.4; }
+@media (min-width: 600px) { .chart3d-frame { aspect-ratio: 16 / 10; } }
+.chart3d-poster, .chart3d-gl { position: absolute; inset: 0; }
+.chart3d-poster { display: grid; place-items: center; padding: 12px; }
+.chart3d-poster > svg { inline-size: 100%; block-size: 100%; }
+.chart3d-gl canvas { display: block; inline-size: 100%; block-size: 100%; touch-action: pan-y; }
+.chart3d-gl canvas:focus-visible { outline: 3px solid var(--signal); outline-offset: -3px; }
+.chart3d-labels { position: absolute; inset: 0; pointer-events: none; }
+.c3-label { position: absolute; inset-inline-start: 0; inset-block-start: 0; font-family: var(--font-mono); font-size: .8125rem; color: var(--ink); white-space: nowrap; background: color-mix(in oklab, var(--bg-2) 80%, transparent); padding: 0 4px; border-radius: 3px; }
+.c3-label.is-axis { font-weight: 600; }
+.c3-chip {
+  position: absolute; inset-inline-start: 0; inset-block-start: 0; pointer-events: none; z-index: 2;
+  background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .875rem; line-height: 1.35; max-inline-size: 240px;
+}
+.chart-controls { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-block-start: 12px; align-items: center; }
+.drop-stage .note, .skyline .note { margin-block-start: 10px; }
+.drop-side { display: grid; gap: 10px; }
+.drop-readout { font-size: 1.0625rem; color: var(--ink); margin: 6px 0 8px; }
+.drop-line svg { inline-size: 100%; max-inline-size: 420px; }
+
+.ch-ring { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.ch-mean { fill: none; stroke: var(--signal); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.ch-target { stroke: var(--ink); stroke-width: 2; }
+.ch-dot { fill: var(--ink); }
+.ch-t { font-family: var(--font-mono); font-size: 13px; fill: var(--ink); }
+.ch-grid { stroke: var(--line); stroke-width: 1; }
+.ch-axis { stroke: var(--ink); stroke-width: 1; }
+.ch-path { fill: none; stroke: var(--ink); stroke-width: 2; }
+.ch-pt { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
+.ch-pt.is-current { fill: var(--signal); stroke: var(--signal); }
+.sk-bar { fill: var(--ink); fill-opacity: .85; }
+
+/* Tables (shown with "Show as table", always in print and without JS) */
+.data-table { border-collapse: collapse; margin-block-start: 18px; font-size: .9375rem; inline-size: 100%; max-inline-size: 640px; }
+.data-table caption { text-align: start; font-weight: 650; margin-block-end: 8px; }
+.data-table th, .data-table td { text-align: start; padding: 8px 10px; border-block-end: 1px solid var(--line); }
+.data-table td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.data-table td.text { font-family: var(--font-sans); }
+html.js .data-table.is-collapsed { display: none; }
+.table-scroll { max-block-size: 420px; overflow: auto; border: 1px solid var(--line); margin-block-start: 18px; }
+.table-scroll .data-table { margin: 0; max-inline-size: none; }
+html.js .table-scroll.is-collapsed { display: none; }
+@media print { html.js .data-table.is-collapsed, html.js .table-scroll.is-collapsed { display: table; } .table-scroll { max-block-size: none; overflow: visible; } }
+
+.skyline { margin-block: 8px 48px; }
+.skyline .chart3d-frame { aspect-ratio: 4 / 3.4; }
+@media (min-width: 600px) { .skyline .chart3d-frame { aspect-ratio: 21 / 9; min-block-size: 360px; } }
+.skyline .chart3d-poster > svg { inline-size: 100%; block-size: auto; }

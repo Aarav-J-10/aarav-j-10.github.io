@@ -1,0 +1,43 @@
+---
+import '../styles/components/honours.css';
+import Todo from './Todo.astro';
+import { facts, isTodo } from '../lib/site';
+const crest = facts.honours.find((h) => h.id === 'crest-gold')!;
+const conrad = facts.honours.find((h) => h.id === 'conrad-innovation-stage')!;
+---
+<section class="band band--alt" id="honours" aria-labelledby="honours-h">
+  <div class="wrap">
+    <h2 id="honours-h">Recognised so far.</h2>
+    <div class="honour-cards">
+      <article class="holo-card" data-exhibit="holo" aria-labelledby="crest-title">
+        <div class="holo-inner">
+          <span class="foil" aria-hidden="true"></span>
+          <span class="shine" aria-hidden="true"></span>
+          <div class="holo-content">
+            <p class="crest-mark" aria-hidden="true">CREST<span>GOLD</span></p>
+            <h3 id="crest-title">{crest.name}</h3>
+            <p>Awarded to {crest.recipients.join(' and ')}</p>
+            <p class="mono">Project {crest.project_code}</p>
+            <blockquote>
+              <p>“{crest.assessor_quote}”</p>
+              <footer>{crest.assessor_quote_attribution}</footer>
+            </blockquote>
+            {isTodo(crest.year) && <Todo what="CREST award date" />}
+            <p><a href="/evidence#crest-email">View email</a></p>
+          </div>
+        </div>
+      </article>
+      <article class="plain-card" aria-labelledby="conrad-title">
+        <div class="holo-content">
+          <p class="conrad-mark" aria-hidden="true">Conrad Challenge</p>
+          <h3 id="conrad-title">Conrad Challenge 2026-27</h3>
+          <p>{conrad.entry_name} advanced to the Innovation Stage.</p>
+          <p>Category: {conrad.category}</p>
+          <p>{conrad.issuer}</p>
+          <p><a href="/evidence#conrad-email">View email</a></p>
+        </div>
+      </article>
+    </div>
+    <p class="honours-note">Both confirmations are in the evidence locker.</p>
+  </div>
+</section>

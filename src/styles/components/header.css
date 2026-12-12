@@ -1,0 +1,75 @@
+/* Sticky header: 72px, shrinking to 60px and turning to liquid glass after 80px of scroll. */
+body { padding-block-start: var(--header-h); }
+.site-header {
+  position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 50;
+  block-size: var(--header-h);
+  background: var(--bg);
+  border-block-end: 1px solid var(--line);
+  transition: transform var(--t-ui) var(--ease), block-size var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease);
+}
+.site-header.is-condensed { block-size: 60px; }
+.site-header.is-glass {
+  background: color-mix(in oklab, var(--bg) 72%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); /* 1px top highlight, not a drop shadow */
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header.is-glass { -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header.is-glass { background: var(--bg); }
+}
+.site-header.is-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .site-header.is-hidden { transform: none; } }
+
+.header-bar { display: flex; align-items: center; gap: 24px; block-size: 100%; }
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; /* clear space >= 25% of the 28px mark */
+  color: var(--ink); text-decoration: none; min-block-size: 44px; padding-block: 4px; flex: none;
+}
+.brand .logo { color: var(--logo); inline-size: 28px; block-size: auto; transition: inline-size var(--t-ui) var(--ease); }
+.is-condensed .brand .logo { inline-size: 24px; }
+.wordmark { font-stretch: 112%; font-weight: 800; font-size: 1.25rem; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+
+.site-nav { margin-inline-start: auto; }
+.site-nav ul { display: flex; gap: 4px; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 10px;
+  text-decoration: none; font-weight: 600; font-size: .9375rem; border-radius: 8px;
+}
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.search-btn { gap: 8px; }
+.kbd-hint { font-family: var(--font-mono); font-size: .8125rem; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+.menu-toggle { display: none; }
+.theme-toggle .theme-body, .theme-toggle .theme-rays { transition: opacity var(--t-ui) var(--ease), transform var(--t-ui) var(--ease); transform-origin: 12px 12px; }
+.theme-toggle[aria-pressed="true"] .theme-rays { opacity: 0; transform: scale(.6) rotate(-30deg); }
+
+@media (max-width: 959.98px) {
+  .site-nav, .desktop-only, .search-label, .kbd-hint { display: none !important; }
+  .header-actions { margin-inline-start: auto; }
+  .menu-toggle { display: inline-flex; }
+}
+
+/* Mobile sheet: full height from the inline end. */
+.mobile-sheet {
+  position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 60;
+  inline-size: min(100%, 420px); block-size: 100dvh; overflow-y: auto;
+  background: var(--bg); border-inline-start: 1px solid var(--line);
+  padding: 16px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 24px;
+}
+.mobile-sheet[hidden] { display: none; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; min-block-size: 56px; }
+.sheet-links a { display: block; font-stretch: 112%; font-weight: 700; font-size: 1.75rem; line-height: 1.2; padding-block: 10px; text-decoration: none; }
+.sheet-links a:hover { text-decoration: underline; }
+.sheet-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 55; background: color-mix(in oklab, var(--bg) 40%, transparent); }
+
+/* Scroll progress: 2px bar fixed to the bottom edge of the header. */
+.scroll-progress {
+  position: fixed; inset-inline: 0; inset-block-start: calc(var(--header-h) - 2px); z-index: 51; block-size: 2px;
+  background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
+.scroll-progress.is-condensed { inset-block-start: 58px; }
+.scroll-progress.is-hidden-with-header { opacity: 0; }

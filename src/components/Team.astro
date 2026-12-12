@@ -1,0 +1,73 @@
+---
+import '../styles/components/team.css';
+import Photo from './Photo.astro';
+import { facts } from '../lib/site';
+
+const w = facts.work_log;
+const founderBio = `Designed, built and flew the original two-drone prototype together, logging ${w.hours_total} hours between August 2024 and August 2025. Awarded the CREST Gold Award for the project.`;
+// Crop focus per photo (supplementary instruction, founder photos).
+const founderCrop: Record<string, string> = { 'Aarav Jalan': '62% 25%', 'Abhinav Patro': '45% 30%' };
+const memberCrop: Record<string, string> = { 'Arjun Bhandari': '50% 22%', 'Amanat Parekh': '50% 20%', 'Veer Patel': '50% 30%' };
+const reworth = facts.people.reworth.source;
+const founders = facts.people.founders.map((f) => ({
+  ...f,
+  bio: f.name === 'Abhinav Patro' ? `${founderBio} Drew the delivery drone's wiring diagram by hand.` : founderBio,
+  photoSrc: f.photo.replace(/^assets\//, ''),
+  alt: `${f.name}, co-founder of Skylab Dynamics.`,
+}));
+const members = facts.people.founding_members.map((m) => ({
+  ...m,
+  photoSrc: m.photo.replace(/^assets\//, ''),
+  alt: `${m.name}, founding member of Skylab Dynamics.`,
+}));
+const coach = facts.people.coach;
+---
+<section class="band" id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <h2 id="team-h">The people building it.</h2>
+
+    <h3 class="team-group">Founders</h3>
+    <ul class="team-grid" role="list">
+      {founders.map((f) => (
+        <li class="card team-card">
+          <Photo src={f.photoSrc} alt={f.alt} ratio="4 / 5" position={founderCrop[f.name]} sizes="(min-width: 960px) 400px, (min-width: 600px) 45vw, 100vw" widths={[320, 480, 640, 800]} class="team-photo" />
+          <div class="team-body">
+            <h4 class="team-name">{f.name}</h4>
+            <p class="team-role">{f.role}</p>
+            <p class="team-school">{f.school}</p>
+            <p>{f.bio}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="team-group">Founding members</h3>
+    <ul class="team-grid" role="list">
+      {members.map((m) => (
+        <li class="card team-card">
+          <Photo src={m.photoSrc} alt={m.alt} ratio="4 / 5" position={memberCrop[m.name]} sizes="(min-width: 960px) 400px, (min-width: 600px) 45vw, 100vw" widths={[320, 480, 640]} class="team-photo" />
+          <div class="team-body">
+            <h4 class="team-name">{m.name}</h4>
+            <p class="team-role">{m.skyrelief_role}</p>
+            <p class="team-school">{m.school}</p>
+            {m.ownership && <p class="team-owns mono">{m.ownership}</p>}
+            <ul class="team-duties">
+              {m.responsibilities.map((r) => <li>{r}</li>)}
+            </ul>
+            <p>Also co-founded <a class="ext" href={reworth} rel="noopener">ReWorth</a>, a temple flower-waste recycling venture in Ahmedabad.</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="team-group">Coach</h3>
+    <ul class="team-grid" role="list">
+      <li class="card team-card team-card--text">
+        <div class="team-body">
+          <h4 class="team-name">{coach.name}</h4>
+          <p class="team-role">{coach.role}</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

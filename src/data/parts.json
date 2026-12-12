@@ -1,0 +1,225 @@
+{
+  "_rule": "Written from facts.json and the MASTER_PROMPT hardware copy. 'spec' must be an exact facts.json -> hardware line or empty (DroneViewer.astro checks this at build time). Never add part numbers, weights or prices that are not in facts.json.",
+  "delivery": {
+    "frame": {
+      "name": "F450 frame",
+      "job": "Two stacked centre plates hold the electronics; the lower plate carries the power wiring.",
+      "spec": "F450 quadcopter frame (red and white arms)",
+      "nodes": [
+        "frame"
+      ],
+      "photo": "build-bed"
+    },
+    "arms": {
+      "name": "Arms",
+      "job": "Four moulded arms carry the motors. The red pair marks the front.",
+      "spec": "F450 quadcopter frame (red and white arms)",
+      "nodes": [
+        "arm_fl",
+        "arm_fr",
+        "arm_rl",
+        "arm_rr"
+      ],
+      "photo": "drone-top"
+    },
+    "motors": {
+      "name": "Motors and propellers",
+      "job": "Brushless motors spin the propellers. Two turn clockwise and two anticlockwise, so the drone doesn't spin.",
+      "spec": "920 KV brushless motors with 10 x 4.5 propellers",
+      "nodes": [
+        "motor_1",
+        "motor_2",
+        "motor_3",
+        "motor_4",
+        "prop_1",
+        "prop_2",
+        "prop_3",
+        "prop_4"
+      ],
+      "photo": "drone-built"
+    },
+    "escs": {
+      "name": "ESCs",
+      "job": "Each electronic speed controller turns the autopilot's commands into motor speed.",
+      "spec": "30 A ESCs on a power distribution board",
+      "nodes": [
+        "esc_1",
+        "esc_2",
+        "esc_3",
+        "esc_4"
+      ],
+      "photo": "drone-built"
+    },
+    "pixhawk": {
+      "name": "Pixhawk 2.4.8 flight controller",
+      "job": "The drone's autopilot: reads the sensors, holds it steady and flies the route.",
+      "spec": "Pixhawk 2.4.8 flight controller running ArduPilot, set up in Mission Planner",
+      "nodes": [
+        "pixhawk"
+      ],
+      "photo": "drone-top"
+    },
+    "telemetry": {
+      "name": "Telemetry radio",
+      "job": "Sends flight data to the ground station, where the team watches it in Mission Planner.",
+      "spec": "3DR telemetry radio (air and ground modules)",
+      "nodes": [
+        "telemetry"
+      ],
+      "photo": "drone-built"
+    },
+    "gps": {
+      "name": "GPS and compass",
+      "job": "Tells the drone where it is and which way it's facing.",
+      "spec": "u-blox NEO-M8N GPS with compass",
+      "nodes": [
+        "gps"
+      ],
+      "photo": "drone-top"
+    },
+    "receiver": {
+      "name": "Radio receiver",
+      "job": "Picks up the commands from the pilot's handheld transmitter.",
+      "spec": "FlySky FS-i6 transmitter and FS-iA6B receiver",
+      "nodes": [
+        "receiver"
+      ],
+      "photo": "build-bed"
+    },
+    "fpv": {
+      "name": "FPV camera",
+      "job": "Gives the pilot a live forward view in the goggles.",
+      "spec": "Caddx Ant FPV camera powered by a 5 V 3 A UBEC, viewed in Emax analogue goggles",
+      "nodes": [
+        "fpv"
+      ],
+      "photo": "drone-top"
+    },
+    "ubec": {
+      "name": "UBEC",
+      "job": "Steps battery voltage down to a steady 5 V for the FPV camera.",
+      "spec": "Caddx Ant FPV camera powered by a 5 V 3 A UBEC, viewed in Emax analogue goggles",
+      "nodes": [
+        "ubec"
+      ],
+      "photo": "circuit"
+    },
+    "safety_switch": {
+      "name": "Safety switch",
+      "job": "Has to be pressed before the motors can arm.",
+      "spec": "Onboard buzzer and arming safety switch",
+      "nodes": [
+        "safety_switch"
+      ],
+      "photo": "circuit"
+    },
+    "buzzer": {
+      "name": "Buzzer",
+      "job": "Sounds warnings, for example when the battery is low.",
+      "spec": "Onboard buzzer and arming safety switch",
+      "nodes": [
+        "buzzer"
+      ],
+      "photo": "circuit"
+    },
+    "battery": {
+      "name": "Battery",
+      "job": "The LiPo pack that powers everything, strapped under the frame.",
+      "spec": "",
+      "nodes": [
+        "battery"
+      ],
+      "photo": "drone-built"
+    },
+    "latch": {
+      "name": "Payload latch",
+      "job": "A servo slides a rod back so the loop holding the box slips free.",
+      "spec": "Tower Pro MG90S micro servo driving a sliding latch rod that releases the payload",
+      "nodes": [
+        "latch"
+      ],
+      "photo": "servo"
+    },
+    "payload": {
+      "name": "Demo payload",
+      "job": "A dummy first-aid box. All our tests used dummy payloads on empty ground.",
+      "spec": "",
+      "nodes": [
+        "payload"
+      ],
+      "photo": "servo"
+    }
+  },
+  "scout": {
+    "scout_frame": {
+      "name": "Ducted frame",
+      "job": "A flat carbon plate joins four ducts that guard the propellers, so the scout can fly close to terrain.",
+      "spec": "Carbon-fibre ducted frame",
+      "nodes": [
+        "scout_frame"
+      ],
+      "photo": "scout"
+    },
+    "scout_motors": {
+      "name": "Motors and propellers",
+      "job": "Four small brushless motors with three-blade propellers inside the ducts.",
+      "spec": "FT Gremlin 1104 5400 KV motors with 2.5 x 2.5 x 3 propellers",
+      "nodes": [
+        "scout_motor_1",
+        "scout_motor_2",
+        "scout_motor_3",
+        "scout_motor_4",
+        "scout_prop_1",
+        "scout_prop_2",
+        "scout_prop_3",
+        "scout_prop_4"
+      ],
+      "photo": "scout"
+    },
+    "scout_fc": {
+      "name": "Flight controller",
+      "job": "An all-in-one board: flight controller and speed controllers on one 32 mm square.",
+      "spec": "GHF411 PRO-BMI 40 A F4 2-6S all-in-one flight controller, configured in Betaflight",
+      "nodes": [
+        "scout_fc"
+      ],
+      "photo": "scout"
+    },
+    "scout_rx": {
+      "name": "Receiver",
+      "job": "Links the scout to the pilot's transmitter. The scout is always flown by hand.",
+      "spec": "R81 receiver bound to a Radiomaster Zorro 4-in-1 2.4 GHz transmitter",
+      "nodes": [
+        "scout_rx"
+      ],
+      "photo": "scout"
+    },
+    "scout_fpv": {
+      "name": "FPV camera",
+      "job": "Streams live video of the drop zone to the ground station.",
+      "spec": "FPV camera and video transmitter for live terrain view",
+      "nodes": [
+        "scout_fpv"
+      ],
+      "photo": "scout"
+    },
+    "scout_lidar": {
+      "name": "LiDAR",
+      "job": "Measures the distance to the ground below the scout.",
+      "spec": "LiDAR module on a UART port for ground distance",
+      "nodes": [
+        "scout_lidar"
+      ],
+      "photo": "scout"
+    },
+    "scout_xt30": {
+      "name": "Battery lead",
+      "job": "The XT30 plug where the flight battery connects.",
+      "spec": "",
+      "nodes": [
+        "scout_xt30"
+      ],
+      "photo": "scout"
+    }
+  }
+}

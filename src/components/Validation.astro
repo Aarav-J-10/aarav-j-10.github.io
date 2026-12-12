@@ -1,0 +1,38 @@
+---
+// Data-driven: src/data/validation.json. Entries need a proof file (a signed letter).
+import validation from '../data/validation.json';
+interface Entry { name: string; title: string; organisation: string; quote: string; letter: string; group: 'Agencies' | 'NGOs' | 'Researchers' | 'Companies' }
+const entries = (validation as Entry[]).filter((e) => e.letter && e.quote && e.quote.split(/\s+/).length <= 30);
+const groups = (['Agencies', 'NGOs', 'Researchers', 'Companies'] as const).map((g) => ({ g, list: entries.filter((e) => e.group === g) })).filter((x) => x.list.length);
+---
+<section class="band band--alt" id="validation" aria-labelledby="validation-h">
+  <div class="wrap">
+    {entries.length === 0 ? (
+      <div class="grid">
+        <div class="c1-7 band-head">
+          <h2 id="validation-h">Looking for pilot partners and reviewers.</h2>
+          <p>We haven't signed any pilot agreements yet. If you work in disaster response, humanitarian logistics or drone research and would review our design or host a supervised trial, we would like to hear from you.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="/partners#form">Become a pilot partner</a></div>
+        </div>
+      </div>
+    ) : (
+      <>
+        <h2 id="validation-h">What reviewers have said.</h2>
+        {groups.map(({ g, list }) => (
+          <>
+            <h3>{g}</h3>
+            <ul class="team-grid" role="list">
+              {list.map((e) => (
+                <li class="card team-body">
+                  <p>“{e.quote}”</p>
+                  <p><strong>{e.name}</strong>, {e.title}, {e.organisation}</p>
+                  <p><a href={e.letter}>Read the letter (PDF)</a></p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </>
+    )}
+  </div>
+</section>

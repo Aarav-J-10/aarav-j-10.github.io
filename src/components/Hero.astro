@@ -1,0 +1,20 @@
+---
+import '../styles/components/hero.css';
+import Photo from './Photo.astro';
+const alt = 'The SkyRelief delivery drone with propellers fitted: an F450 quadcopter with red and white arms, a GPS mast, a Pixhawk flight controller and a 3DR telemetry radio.';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" data-exhibit="lens" data-eager>
+    <Photo src="photos/bench-props.jpg" alt={alt} priority sizes="(min-width: 960px) 60vw, 100vw" widths={[480, 768, 1080, 1599]} position="50% 42%" class="hero-photo" />
+  </div>
+  <div class="hero-scrim">
+    <div class="wrap hero-content">
+      <h1 id="hero-title" class="kinetic" data-exhibit="kinetic" data-eager>We check the ground before we drop the aid.</h1>
+      <p class="lead">SkyRelief Sentinel is a two-drone system built by students in Ahmedabad. A scout drone streams the drop zone to an operator, the operator approves the drop, and a delivery drone flies the supplies in.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/partners#form">Become a pilot partner</a>
+        <a class="btn btn--secondary" href="/evidence">See the evidence</a>
+      </div>
+    </div>
+  </div>
+</section>

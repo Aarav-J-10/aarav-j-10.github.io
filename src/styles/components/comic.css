@@ -1,0 +1,25 @@
+.comic { display: grid; gap: 28px; grid-template-columns: 1fr; margin-block-start: 8px; }
+@media (min-width: 960px) { .comic { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+.panel {
+  position: relative; border: 3px solid var(--ink); background: var(--bg); padding: 12px; min-block-size: 360px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.panel:nth-child(1) { rotate: -1deg; }
+.panel:nth-child(2) { rotate: 1deg; }
+.panel:nth-child(3) { rotate: -1deg; }
+@media (prefers-reduced-motion: reduce) { .panel { rotate: 0deg !important; } }
+.panel-caption {
+  align-self: flex-start; max-inline-size: 85%; border: 3px solid var(--ink); background: var(--bg-2); padding: 8px 10px;
+  position: relative; z-index: 1;
+}
+.panel-caption p { font-size: .9375rem; line-height: 1.35; color: var(--ink); }
+.panel-caption .mono { font-size: .875rem; font-weight: 600; }
+.panel-title { font-weight: 650; margin-block-start: 2px; }
+.panel-writeup { margin-block-start: 6px; font-style: normal; }
+.panel-art { margin-block-start: auto; inline-size: 100%; block-size: auto; }
+.panel-art .ink { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.panel-art .ink-thin { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.panel-sound {
+  position: absolute; inset-inline-end: 14px; inset-block-start: 96px; font-weight: 800; font-stretch: 125%;
+  font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1; color: var(--ink); -webkit-text-stroke: 0; rotate: -6deg;
+}

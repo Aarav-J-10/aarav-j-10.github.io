@@ -1,0 +1,66 @@
+/* /technology: page head, next-generation design block diagrams and the Bauhaus roadmap. */
+
+/* Full-width viewer: canvas on all 12 columns, controls and panel side by side below it. */
+@media (min-width: 1024px) {
+  .viewer-band--full .viewer-stage { grid-column: 1 / -1; }
+  .viewer-band--full .viewer-side { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--col-gap); }
+  .viewer-band--full .viewer-frame { aspect-ratio: auto; block-size: clamp(520px, 72vh, 760px); }
+  .viewer-band--full .viewer-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+  .viewer-band--full .viewer-panel { margin-block-start: 0; border-block-start: 0; border-inline-start: 1px solid var(--line); padding-block-start: 0; padding-inline-start: 24px; }
+}
+
+/* Two designs */
+.designs { display: grid; gap: 48px; margin-block-start: 40px; }
+@media (min-width: 960px) { .designs { grid-template-columns: 1fr 1fr; gap: var(--col-gap); } }
+.design > * + * { margin-block-start: 14px; }
+.design .status-label { margin-block-start: 10px; }
+
+/* Block diagrams are HTML boxes so the text reflows at 200% zoom and can be translated. */
+.block-diagram { display: grid; justify-items: start; gap: 0; margin-block-start: 22px; }
+.block-diagram figcaption { margin-block-start: 14px; font-size: .8125rem; color: var(--ink-2); }
+.bd-inputs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; inline-size: 100%; }
+.bd-box {
+  border: 1.5px solid var(--ink); border-radius: 6px; padding: 10px 14px; background: var(--bg);
+  font-size: .9375rem; line-height: 1.35; max-inline-size: 36ch;
+}
+.bd-box--core { border-width: 3px; font-weight: 650; }
+.bd-box--out { border-color: var(--signal); border-width: 2px; }
+.bd-arrow, .bd-join { inline-size: 2px; block-size: 26px; background: var(--ink); margin-inline-start: 28px; position: relative; }
+.bd-arrow::after, .bd-join::after {
+  content: ""; position: absolute; inset-block-end: -1px; inset-inline-start: -5px;
+  border-inline: 6px solid transparent; border-block-start: 8px solid var(--ink);
+}
+.bd-split { display: grid; gap: 8px; inline-size: 100%; }
+@media (min-width: 600px) { .bd-split { grid-template-columns: 1fr 1fr; } }
+
+.guide-link { margin-block-start: 48px; }
+.guide-link .mono { font-size: .9375rem; }
+
+/* Bauhaus roadmap: four blocks on a hard grid, one primary shape each. */
+.bauhaus {
+  list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1fr;
+  border: 2px solid var(--ink);
+}
+@media (min-width: 640px) { .bauhaus { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .bauhaus { grid-template-columns: repeat(4, 1fr); } }
+.bh-block { padding: 24px; border-block-end: 2px solid var(--ink); display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
+.bh-block:last-child { border-block-end: 0; }
+@media (min-width: 640px) {
+  .bh-block { border-inline-end: 2px solid var(--ink); }
+  .bh-block:nth-child(2n) { border-inline-end: 0; }
+  .bh-block:nth-child(n + 3) { border-block-end: 0; }
+}
+@media (min-width: 1100px) {
+  .bh-block { border-block-end: 0; border-inline-end: 2px solid var(--ink); }
+  .bh-block:nth-child(2n) { border-inline-end: 2px solid var(--ink); }
+  .bh-block:last-child { border-inline-end: 0; }
+}
+.bh-shape { inline-size: 88px; block-size: 88px; }
+.tone-signal .bh-shape { fill: var(--signal); }
+.tone-ink .bh-shape { fill: var(--ink); }
+.tone-blueprint .bh-shape { fill: var(--blueprint); }
+/* On the dark theme the blueprint blue needs an ink edge to read against the band. */
+:root:not([data-theme="light"]) .tone-blueprint .bh-shape { stroke: var(--ink); stroke-width: 2; }
+.bh-block h3 { margin: 0; }
+.bh-block p { margin: 0; }
+.bh-state { margin-block-start: auto !important; font-family: var(--font-mono); font-weight: 600; font-size: .9375rem; padding-block-start: 8px; border-block-start: 1px solid var(--line); }

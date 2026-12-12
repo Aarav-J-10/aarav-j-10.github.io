@@ -1,0 +1,20 @@
+.team-group { margin-block: 40px 16px; font-size: 1.375rem; }
+.team-group:first-of-type { margin-block-start: 8px; }
+/* One column on phones, two on tablets, three on desktop: founders' cards are the same size as
+   the founding members' cards; they are first because they come first. */
+.team-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.team-card { overflow: hidden; display: flex; flex-direction: column; }
+.team-photo { aspect-ratio: 4 / 5; border-block-end: 1px solid var(--line); }
+.team-photo img { aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.9); transition: filter var(--t-hover) var(--ease), opacity 400ms var(--ease); }
+@media (hover: hover) { .team-card:hover .team-photo img { filter: saturate(1); } }
+.team-body { padding: 18px 18px 22px; display: grid; gap: 6px; align-content: start; }
+.team-body p { font-size: 1rem; }
+.team-name { font-size: 1.375rem; font-stretch: 100%; font-weight: 650; line-height: 1.15; margin: 0; }
+.team-role { font-weight: 600; }
+.team-school { font-size: .9375rem !important; }
+.team-card--text { min-block-size: 0; }
+.team-owns { justify-self: start; font-size: .75rem !important; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; margin-block: 4px 2px; }
+.team-duties { margin: 4px 0 6px; padding-inline-start: 1.1em; display: grid; gap: 4px; font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+.team-duties li::marker { color: var(--signal); }

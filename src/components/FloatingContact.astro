@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import CopyButton from './CopyButton.astro';
+import { TEAM_EMAIL } from '../lib/site';
+---
+<div class="fab-wrap js-only" data-fab-wrap>
+  <button type="button" class="fab" data-fab aria-expanded="false" aria-controls="contact-sheet">
+    <Icon name="mail" size={24} />
+    <span class="visually-hidden">Contact the team</span>
+    <span class="fab-tip" aria-hidden="true">Contact the team</span>
+  </button>
+  <div class="contact-sheet glass" id="contact-sheet" role="dialog" aria-label="Contact the team" hidden data-contact-sheet>
+    <div class="contact-head">
+      <h2 class="contact-title">Contact the team</h2>
+      <button type="button" class="ctl" data-contact-close>
+        <Icon name="x" />
+        <span class="visually-hidden">Close</span>
+      </button>
+    </div>
+    {TEAM_EMAIL && (
+      <p class="contact-email"><a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a> <CopyButton text={TEAM_EMAIL} label="Copy email" /></p>
+    )}
+    <p><a class="btn btn--primary" href="/partners#form">Become a pilot partner</a></p>
+    <p class="contact-meta">Usual reply time: 3 working days</p>
+  </div>
+</div>
+<style is:global>
+  .fab-wrap { position: fixed; z-index: 41; inset-inline-end: 20px; inset-block-end: calc(20px + env(safe-area-inset-bottom)); }
+  html.js .fab-wrap.js-only { display: block; }
+  .fab-wrap.is-hidden { display: none !important; }
+  .fab {
+    inline-size: 56px; block-size: 56px; border-radius: 50%; border: 0; display: grid; place-items: center;
+    background: var(--signal); color: var(--signal-ink); position: relative;
+    transition: background-color var(--t-hover) var(--ease);
+  }
+  @media (hover: hover) { .fab:hover { background: color-mix(in oklab, var(--signal) 92%, #000); } }
+  .fab-tip {
+    position: absolute; inset-inline-end: calc(100% + 10px); inset-block-start: 50%; translate: 0 -50%;
+    white-space: nowrap; background: var(--bg-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 10px; font-size: .875rem; opacity: 0; pointer-events: none;
+    transition: opacity var(--t-hover) var(--ease);
+  }
+  @media (hover: hover) { .fab:hover .fab-tip, .fab:focus-visible .fab-tip { opacity: 1; } }
+  .glass {
+    background: var(--bg-2); border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: color-mix(in oklab, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+  }
+  :root[data-theme="light"] .glass { border-color: rgba(10, 15, 13, .14); }
+  .contact-sheet {
+    position: absolute; inset-inline-end: 0; inset-block-end: calc(100% + 12px);
+    inline-size: min(340px, calc(100vw - 40px)); padding: 16px 18px 18px;
+  }
+  .contact-sheet > * + * { margin-block-start: 12px; }
+  .contact-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .contact-title { font-size: 1.125rem; font-stretch: 100%; font-weight: 650; letter-spacing: 0; }
+  .contact-email { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; overflow-wrap: anywhere; }
+  .contact-meta { font-size: .9375rem; }
+</style>

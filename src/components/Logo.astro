@@ -1,0 +1,26 @@
+---
+// Inline Skylab Dynamics logo. Inline so `color` (and so currentColor) comes from CSS:
+// --logo is --ink on the dark theme and --brand-navy on the light theme.
+// Below 96 px wide, always the mark: the knocked-out lettering is unreadable that small.
+import markRaw from '../assets/brand/skylab-mark.svg?raw';
+import fullRaw from '../assets/brand/skylab-logo-full.svg?raw';
+import brand from '../assets/brand/brand.json';
+
+interface Props { variant?: 'mark' | 'full'; width: number; class?: string; decorative?: boolean; label?: string }
+const { width, class: cls = '', decorative = true, label = 'Skylab Dynamics' } = Astro.props;
+let { variant = 'mark' } = Astro.props;
+if (variant === 'full' && width < 96) variant = 'mark';
+if (variant === 'mark' && width < 20) throw new Error('Logo: the mark is never shown below 20 px');
+
+const height = Math.round((width * brand.viewBox.h) / brand.viewBox.w);
+const uid = `sk${Math.random().toString(36).slice(2, 8)}`;
+let svg = (variant === 'full' ? fullRaw : markRaw).trim().replaceAll('skylab-knockout', `${uid}-k`);
+svg = svg.replace(/<title>[^<]*<\/title>/, '');
+const attrs = decorative
+  ? `aria-hidden="true" focusable="false"`
+  : `role="img" aria-label="${label}" focusable="false"`;
+svg = svg
+  .replace(/ role="img" aria-label="[^"]*"/, '')
+  .replace('<svg ', `<svg class="logo logo--${variant} ${cls}" width="${width}" height="${height}" ${attrs} `);
+---
+<Fragment set:html={svg} />

@@ -1,0 +1,8 @@
+---
+// Something the team still has to supply (MASTER_PROMPT Part M). Renders nothing, in dev and in
+// production; the item is recorded so the build prints the list of what is still missing.
+import { recordTodo } from '../lib/site';
+interface Props { what: string; inline?: boolean; where?: string }
+const { what, where = Astro.url.pathname } = Astro.props;
+recordTodo(what, where);
+---

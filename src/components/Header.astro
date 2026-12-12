@@ -1,0 +1,54 @@
+---
+import '../styles/components/header.css';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { NAV } from '../lib/site';
+---
+<header class="site-header" data-header>
+  <div class="header-bar wrap">
+    <a class="brand" href="/" aria-label="SkyRelief Sentinel by Skylab Dynamics, home">
+      <Logo variant="mark" width={28} class="brand-mark" />
+      <span class="wordmark">SkyRelief Sentinel</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list">
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="ctl search-btn" data-search-open aria-haspopup="dialog">
+        <Icon name="search" />
+        <span class="search-label">Search</span>
+        <kbd class="kbd-hint" data-kbd-hint>Ctrl K</kbd>
+      </button>
+      <ThemeToggle class="desktop-only" />
+      <a class="btn btn--primary btn--small desktop-only" href="/partners#form">Become a pilot partner</a>
+      <button type="button" class="ctl menu-toggle" aria-expanded="false" aria-controls="mobile-sheet" data-menu-toggle>
+        <Icon name="menu" />
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-sheet" id="mobile-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu-sheet>
+    <div class="sheet-top">
+      <span class="wordmark" aria-hidden="true">SkyRelief Sentinel</span>
+      <button type="button" class="ctl" data-menu-close>
+        <Icon name="x" />
+        <span class="visually-hidden">Close menu</span>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul role="list" class="sheet-links">
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href="/partners#form">Become a pilot partner</a>
+    <div class="sheet-tools">
+      <button type="button" class="ctl" data-search-open aria-haspopup="dialog">
+        <Icon name="search" /> <span>Search</span>
+      </button>
+      <ThemeToggle withText />
+    </div>
+  </div>

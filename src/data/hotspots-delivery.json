@@ -1,0 +1,20 @@
+{
+  "_rule": "One hotspot per part in parts.json -> delivery. 'node' is the named part in the spec-built model; the ring sits on top of that node's bounding box plus 'offset' (mm). 'scan' is the ring position in mm (model space, y up, front +z) used when a 3D scan replaces the spec model.",
+  "hotspots": [
+    { "part": "frame", "node": "frame_top", "offset": [52, 0, -30], "scan": [52, 26, -30] },
+    { "part": "arms", "node": "arm_fl", "offset": [0, 0, 0], "scan": [110, 20, 110] },
+    { "part": "motors", "node": "motor_3", "offset": [0, 4, 0], "scan": [159, 50, 159] },
+    { "part": "escs", "node": "esc_2", "offset": [0, -20, 0], "scan": [83, -6, -83] },
+    { "part": "pixhawk", "node": "pixhawk", "offset": [0, 0, 0], "scan": [0, 50, 0] },
+    { "part": "telemetry", "node": "telemetry", "offset": [0, -30, -20], "scan": [45, 40, 18] },
+    { "part": "gps", "node": "gps", "offset": [0, 0, 0], "scan": [0, 185, -40] },
+    { "part": "receiver", "node": "receiver", "offset": [0, -6, 20], "scan": [-36, 18, -18] },
+    { "part": "fpv", "node": "fpv", "offset": [0, 0, 0], "scan": [0, 20, 76] },
+    { "part": "ubec", "node": "ubec", "offset": [0, 0, 0], "scan": [-45, 34, -38] },
+    { "part": "safety_switch", "node": "safety_switch", "offset": [0, 0, 0], "scan": [-46, 38, 36] },
+    { "part": "buzzer", "node": "buzzer", "offset": [0, 0, 0], "scan": [-46, 36, 6] },
+    { "part": "battery", "node": "battery", "offset": [0, -24, 50], "scan": [0, -12, 52] },
+    { "part": "latch", "node": "latch", "offset": [40, -20, 0], "scan": [30, -34, 0] },
+    { "part": "payload", "node": "payload", "offset": [0, -40, 30], "scan": [-20, -100, 30] }
+  ]
+}

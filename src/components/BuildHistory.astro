@@ -1,0 +1,88 @@
+---
+import '../styles/components/charts.css';
+import '../styles/components/history.css';
+import Photo from './Photo.astro';
+import { facts } from '../lib/site';
+import { sessions, evidenceById } from '../lib/data';
+import { skylineSvg } from '../lib/staticCharts';
+
+const w = facts.work_log;
+const phases = [
+  { when: 'Aug to Sep 2024', what: 'Read published work on delivery drones, modelled both drones in CAD, sourced and bench-tested parts.' },
+  { when: 'Oct to Dec 2024', what: 'Assembled the delivery drone, tested motors, worked through flight-software problems and loaded firmware.' },
+  { when: 'Feb 2025', what: 'Final calibration and first test flight.' },
+  { when: 'Mar 2025', what: 'Designed, built and tested the drop mechanism; 10 test flights.' },
+  { when: 'Apr to Jun 2025', what: 'Fixed glitches, built and calibrated the scout drone, flew advanced manoeuvres, repaired crash damage.' },
+  { when: 'Jul 2025', what: 'Fitted FPV cameras to both drones, integrated LiDAR, set up autonomous flight and terrain mapping.' },
+  { when: 'Aug 2025', what: 'Flew integrated two-drone tests, collected data and wrote the report.' },
+];
+// Phase bands on the skyline's ground (date ranges cover each phase's sessions).
+const phaseRanges = [
+  ['2024-08-01', '2024-09-30'], ['2024-10-01', '2024-12-31'], ['2025-02-01', '2025-02-28'], ['2025-03-01', '2025-03-31'],
+  ['2025-04-01', '2025-06-30'], ['2025-07-01', '2025-07-31'], ['2025-08-01', '2025-08-31'],
+].map(([from, to], i) => ({ from, to, label: phases[i].when }));
+const bed = evidenceById('build-bed')!;
+const team = evidenceById('team-build')!;
+const fmt = (d: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
+---
+<section class="band" id="history" aria-labelledby="history-h">
+  <div class="wrap">
+    <h2 id="history-h">Thirteen months, {w.sessions} work sessions, {w.hours_total} hours.</h2>
+
+    <div class="skyline" data-exhibit="skyline" data-margin="600px"
+      data-sessions={JSON.stringify(sessions)} data-phases={JSON.stringify(phaseRanges)} data-total={w.hours_total}>
+      <h3 class="drop-h">{w.hours_total} hours, session by session.</h3>
+      <div class="chart3d-frame" data-frame>
+        <div class="chart3d-poster" data-poster>
+          <Fragment set:html={skylineSvg()} />
+          <div class="poster-progress" aria-hidden="true"><span data-progress></span></div>
+        </div>
+        <div class="chart3d-gl" data-gl hidden></div>
+        <div class="chart3d-labels" data-labels aria-hidden="true"></div>
+        <p class="viewer-hint" hidden data-hint aria-hidden="true"></p>
+        <div class="viewer-off" hidden data-off>
+          <p>3D view is off on this connection.</p>
+          <button type="button" class="ctl" data-load-anyway>Load 3D anyway</button>
+        </div>
+      </div>
+      <div class="chart-controls js-only" data-controls>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" class="ctl" data-view="three">Three-quarter</button>
+          <button type="button" class="ctl" data-view="front">Front</button>
+          <button type="button" class="ctl" data-view="top">Top</button>
+        </div>
+        <button type="button" class="ctl" aria-pressed="false" data-table-toggle aria-controls="skyline-table">Show as table</button>
+      </div>
+      <p class="note">Each bar is one logged session for Aarav or Abhinav, placed on its date. Hours from the CREST Gold build log.</p>
+      <div class="table-scroll is-collapsed" id="skyline-table" data-table>
+        <table class="data-table">
+          <caption>All {sessions.length} logged work sessions, {w.first_entry} to {w.last_entry}</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Task</th><th scope="col">Aarav (h)</th><th scope="col">Abhinav (h)</th></tr></thead>
+          <tbody>{sessions.map((s) => <tr><td>{s.date}</td><td class="text">{s.task}</td><td>{s.aarav}</td><td>{s.abhinav}</td></tr>)}</tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total</th><td>{w.hours_aarav}</td><td>{w.hours_abhinav}</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid history-grid">
+      <div class="c1-6 halftones">
+        {[{ src: 'photos/build-bed.jpg', e: bed, cap: 'Parts laid out before assembly, October 2024.' }, { src: 'photos/team-build.jpg', e: team, cap: 'Soldering and wiring the electronics, October 2024.' }].map((p) => (
+          <figure class="halftone" data-exhibit="halftone">
+            <div class="halftone-frame">
+              <Photo src={p.src} alt={p.e.alt} sizes="(min-width: 960px) 600px, 100vw" widths={[480, 800, 1200]} />
+            </div>
+            <figcaption>{p.cap}</figcaption>
+            <button type="button" class="ctl halftone-toggle js-only" aria-pressed="false" data-halftone-toggle>Show photo</button>
+          </figure>
+        ))}
+      </div>
+      <div class="c8-12">
+        <ol class="phases" role="list">
+          {phases.map((p) => <li><h3>{p.when}.</h3><p>{p.what}</p></li>)}
+        </ol>
+        <p class="csv-link"><a href="/data/build-log.csv" download>Download the full session log (CSV)</a></p>
+        <p class="secondary history-range">Sessions from {fmt(w.first_entry)} to {fmt(w.last_entry)}.</p>
+      </div>
+    </div>
+  </div>
+</section>

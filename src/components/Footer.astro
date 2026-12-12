@@ -1,0 +1,53 @@
+---
+import '../styles/components/footer.css';
+import Logo from './Logo.astro';
+import AsciiDrone from './AsciiDrone.astro';
+import CopyButton from './CopyButton.astro';
+import Todo from './Todo.astro';
+import { TEAM_EMAIL, INSTAGRAM_URL, BUILD_DATE_LABEL, BUILD_YEAR } from '../lib/site';
+---
+<footer class="site-footer band">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo variant="full" width={140} decorative={false} label="Skylab Dynamics logo" />
+        <p>SkyRelief Sentinel is a project by Skylab Dynamics.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2 class="footer-h">Project</h2>
+          <ul role="list">
+            <li><a href="/#mission">Mission</a></li>
+            <li><a href="/#hardware">Hardware</a></li>
+            <li><a href="/#results">Results</a></li>
+            <li><a href="/#history">History</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Evidence</h2>
+          <ul role="list">
+            <li><a href="/evidence">Evidence locker</a></li>
+            <li><a href="/press-kit">Press kit</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Contact</h2>
+          <ul role="list">
+            {TEAM_EMAIL ? (
+              <li class="footer-email">
+                <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>
+                <CopyButton text={TEAM_EMAIL} label="Copy email" />
+              </li>
+            ) : (
+              <li><Todo what="team email address (hello@<domain>)" inline /></li>
+            )}
+            {INSTAGRAM_URL ? <li><a class="ext" href={INSTAGRAM_URL} rel="noopener">Instagram</a></li> : <li><Todo what="Instagram link" inline /></li>}
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <AsciiDrone />
+    <p class="legal">© {BUILD_YEAR} Skylab Dynamics. Built by students in Ahmedabad. Last updated {BUILD_DATE_LABEL}.</p>
+  </div>
+</footer>

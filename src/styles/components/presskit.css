@@ -1,0 +1,40 @@
+/* Art-deco press-kit header: thin double rules, stepped SVG corners, the site's only tracked uppercase.
+   The frame's contents are centred because the logo sits centred inside it. */
+.deco-band { padding-block: clamp(40px, 6vw, 80px); }
+.deco-frame {
+  position: relative; display: grid; justify-items: center; text-align: center; gap: 18px;
+  padding: clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px);
+  border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -7px;
+}
+.deco-corner { position: absolute; inline-size: 48px; block-size: 48px; fill: none; stroke: var(--ink); stroke-width: 1; }
+.deco-corner.tl { inset-block-start: 10px; inset-inline-start: 10px; }
+.deco-corner.tr { inset-block-start: 10px; inset-inline-end: 10px; transform: scaleX(-1); }
+.deco-corner.bl { inset-block-end: 10px; inset-inline-start: 10px; transform: scaleY(-1); }
+.deco-corner.br { inset-block-end: 10px; inset-inline-end: 10px; transform: scale(-1, -1); }
+[dir="rtl"] .deco-corner.tl { transform: scaleX(-1); }
+[dir="rtl"] .deco-corner.tr { transform: none; }
+[dir="rtl"] .deco-corner.bl { transform: scale(-1, -1); }
+[dir="rtl"] .deco-corner.br { transform: scaleY(-1); }
+/* Clear space: at least 25% of the logo width (55 px at 220 px) on every side. */
+.deco-logo { margin-block: 8px 38px; } /* frame padding (≥ 48 px) + 8 above; 18 px gap + 38 below */
+.deco-logo .logo { color: var(--logo); inline-size: 220px; block-size: auto; max-inline-size: 100%; }
+.deco-title {
+  font-stretch: 125%; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  font-size: clamp(36px, 6vw, 80px); line-height: 1; margin: 0;
+}
+.deco-sub { margin: 0; max-inline-size: 40ch; }
+@media (max-width: 420px) { .deco-corner { inline-size: 32px; block-size: 32px; } }
+
+.pk-size { font-size: .875rem; }
+.pk-desc { border-block-start: 1px solid var(--line); padding-block: 20px; }
+.pk-desc:last-child { border-block-end: 1px solid var(--line); }
+.pk-desc h3 { font-size: 1.125rem; margin: 0 0 8px; }
+.pk-desc p { margin: 0 0 12px; max-inline-size: 68ch; }
+.pk-list { list-style: none; margin: 28px 0 0; padding: 0; border-block-start: 1px solid var(--line); }
+.pk-list > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 16px; border-block-end: 1px solid var(--line); }
+.pk-item { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 12px; min-inline-size: 0; flex: 1 1 320px; }
+.pk-item a { font-family: var(--font-mono); font-size: .9375rem; overflow-wrap: anywhere; }
+.pk-item p { grid-column: 1 / -1; margin: 0; max-inline-size: 70ch; }
+.pk-sub { margin-block: 36px 12px; font-size: 1.25rem; }
+.pk-people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.pk-people li { min-block-size: 44px; display: flex; align-items: center; gap: 6px; }

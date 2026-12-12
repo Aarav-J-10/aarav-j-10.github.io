@@ -1,0 +1,39 @@
+/* Hero: the photograph clean and uncovered, the headline beside it on solid --bg.
+   Phones: photo on top, text below. From 960 px: text left, photo right, full height.
+   The photo is never upscaled past its 1599 px source. No overlay, blur or glow. */
+.hero {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
+  background: var(--bg); isolation: isolate; overflow: hidden; border-block-end: 1px solid var(--line);
+}
+.hero-media { position: relative; grid-row: 1; aspect-ratio: 16 / 10; max-block-size: 62svh; inline-size: 100%; }
+.hero-media .photo, .hero-media .photo picture, .hero-media .photo img { display: block; inline-size: 100%; block-size: 100%; }
+.hero-media .photo img { object-fit: cover; }
+.lens-canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+.lens-canvas.is-draggable { pointer-events: auto; touch-action: pan-y; cursor: grab; }
+.hero-scrim { grid-row: 2; padding-block: clamp(28px, 5vw, 56px) clamp(36px, 5vw, 64px); }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-block-size: min(calc(100svh - var(--header-h)), 860px); }
+  .hero-media { grid-column: 2; grid-row: 1; aspect-ratio: auto; max-block-size: none; block-size: 100%; border-inline-start: 1px solid var(--line); }
+  .hero-scrim { grid-column: 1; grid-row: 1; display: flex; align-items: center; padding-block: 56px; }
+  .hero-scrim .wrap.hero-content { inline-size: auto; max-inline-size: none; margin: 0; padding-inline: clamp(24px, 4vw, 64px) clamp(20px, 3vw, 48px); }
+  .hero-content h1 { font-size: clamp(2.75rem, 4.6vw, 5rem); }
+}
+.hero-content h1 { max-inline-size: 16ch; }
+.hero-content .lead { margin-block-start: 24px; color: var(--ink); }
+
+/* Kinetic h1 */
+.kinetic .k-word { display: inline-block; white-space: nowrap; }
+.kinetic .k-char { display: inline-block; font-stretch: var(--w, 118%); transition: font-stretch 180ms var(--ease); }
+html.js .kinetic.is-pending { visibility: hidden; }
+.kinetic.is-animating .k-word { animation: k-rise 700ms var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes k-rise {
+  from { transform: translateY(12px); font-weight: 300; opacity: 0; }
+  to { transform: none; font-weight: 800; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .kinetic.is-animating .k-word { animation: none; } }
+.lens-handle {
+  position: absolute; inset-inline-start: 0; inset-block-start: 0; border-radius: 50%; touch-action: none; cursor: grab;
+  translate: -50% -50%; pointer-events: auto;
+}
+[dir="rtl"] .lens-handle { inset-inline-start: auto; left: 0; }
+@media print { .lens-canvas, .lens-handle { display: none !important; } }

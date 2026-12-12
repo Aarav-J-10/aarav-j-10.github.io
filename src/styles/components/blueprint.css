@@ -1,0 +1,49 @@
+/* Blueprint band: --blueprint with a 24px and a heavier 120px grid. Same in both themes. */
+.blueprint {
+  --bp-ink: #FFFFFF; --bp-ink-2: rgba(255, 255, 255, .78);
+  color: var(--bp-ink);
+  background-color: var(--blueprint);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .14) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  padding-block: var(--section-pad);
+  border-block-start: 1px solid var(--line);
+}
+.blueprint h2, .blueprint h3, .blueprint a { color: var(--bp-ink); }
+.blueprint h2 { margin-block-end: 40px; }
+.blueprint figcaption { color: var(--bp-ink-2); }
+.blueprint :focus-visible { outline-color: #FFFFFF; }
+.bp-grid { align-items: start; }
+.diagram { position: relative; padding: 18px; }
+.diagram .photo { background: none !important; }
+.diagram .photo img { filter: invert(1) hue-rotate(180deg) contrast(1.2); mix-blend-mode: screen; opacity: 1; }
+html.js .diagram .photo:not(.is-loaded) img { opacity: 0; }
+.tick { position: absolute; inline-size: 22px; block-size: 22px; border: 0 solid var(--bp-ink); }
+.tick.tl { inset-block-start: 0; inset-inline-start: 0; border-block-start-width: 2px; border-inline-start-width: 2px; }
+.tick.tr { inset-block-start: 0; inset-inline-end: 0; border-block-start-width: 2px; border-inline-end-width: 2px; }
+.tick.bl { inset-block-end: 0; inset-inline-start: 0; border-block-end-width: 2px; border-inline-start-width: 2px; }
+.tick.br { inset-block-end: 0; inset-inline-end: 0; border-block-end-width: 2px; border-inline-end-width: 2px; }
+.bp-spot {
+  position: absolute; translate: -50% -50%; inline-size: 44px; block-size: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; border: 0; padding: 0;
+}
+[dir="rtl"] .bp-spot { translate: 50% -50%; }
+.bp-spot > span[aria-hidden] {
+  display: grid; place-items: center; inline-size: 30px; block-size: 30px; border-radius: 50%;
+  background: var(--blueprint); color: var(--bp-ink); border: 2px solid var(--bp-ink);
+  font-family: var(--font-mono); font-weight: 600; font-size: .875rem;
+  transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+}
+@media (hover: hover) { .bp-spot:hover > span[aria-hidden] { background: var(--bp-ink); color: var(--blueprint); } }
+.bp-spot[aria-expanded="true"] > span[aria-hidden] { background: var(--bp-ink); color: var(--blueprint); }
+.bp-callouts { margin-block-start: 16px; min-block-size: 3.5em; }
+.bp-callout { border-block-start: 1px solid var(--bp-ink-2); padding-block-start: 10px; }
+.bp-callout-title { font-weight: 650; color: var(--bp-ink); }
+.bp-callout p + p { margin-block-start: 4px; color: var(--bp-ink); }
+.bp-legend { padding-inline-start: 1.2em; font-size: .9375rem; color: var(--bp-ink); }
+.bp-specs h3 { margin-block: 0 12px; }
+.bp-specs h3 + .spec-list { margin-block-end: 36px; }
+.blueprint .spec-list li { border-color: rgba(255, 255, 255, .28); color: var(--bp-ink); }

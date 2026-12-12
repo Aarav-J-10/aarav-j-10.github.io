@@ -1,0 +1,14 @@
+---
+// Sun and moon share one path structure (M + 8 cubic segments), so the icon morphs by
+// interpolating numbers (src/scripts/theme.ts). The rays fade and shrink.
+import { sunPoints, toPath } from '../lib/themeIcon';
+interface Props { class?: string; withText?: boolean }
+const { class: cls = '', withText = false } = Astro.props;
+---
+<button type="button" class:list={['ctl', 'theme-toggle', cls]} data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+  <svg class="icon theme-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="theme-body" d={toPath(sunPoints())} />
+    <g class="theme-rays"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></g>
+  </svg>
+  {withText && <span class="theme-text" aria-hidden="true">Theme</span>}
+</button>

@@ -1,0 +1,97 @@
+/* 3D viewer layout. Desktop: canvas on columns 1-8 (16:10, min 520px), rail and panel on 9-12.
+   Tablet: canvas full width, controls below. Mobile: 4:5 canvas, scrollable control strip, panel. */
+.viewer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: 24px; margin-block-start: 8px; }
+.viewer-stage, .viewer-side { grid-column: 1 / -1; min-inline-size: 0; }
+@media (min-width: 1024px) {
+  .viewer-stage { grid-column: 1 / span 8; }
+  .viewer-side { grid-column: 9 / span 4; }
+}
+.viewer-frame {
+  inline-size: 100%; /* definite width, so min-block-size never widens the frame through aspect-ratio */
+  position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2);
+  aspect-ratio: 4 / 5;
+}
+@media (min-width: 600px) { .viewer-frame { aspect-ratio: 16 / 10; } }
+@media (min-width: 1024px) { .viewer-frame { min-block-size: 520px; } }
+.viewer-band--full .viewer-frame { min-block-size: min(70vh, 640px); }
+.poster, .viewer-gl { position: absolute; inset: 0; }
+.poster .photo { position: absolute; inset: 0; }
+.poster .photo img { object-fit: contain; background: var(--bg-2); }
+.poster-progress { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 2px; background: transparent; }
+.poster-progress span { display: block; block-size: 100%; inline-size: 0; background: var(--signal); transition: inline-size 120ms linear; }
+.viewer-gl canvas { display: block; inline-size: 100%; block-size: 100%; touch-action: pan-y; }
+.viewer-gl canvas:focus-visible { outline: 3px solid var(--signal); outline-offset: -3px; }
+.viewer-gl.is-ready + .hotspots { display: block; }
+
+/* Hotspots: 18px rings as HTML buttons over the parts. */
+.hotspots { position: absolute; inset: 0; pointer-events: none; display: none; }
+.hotspot {
+  position: absolute; inset-inline-start: 0; inset-block-start: 0; pointer-events: auto;
+  inline-size: 44px; block-size: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: transparent;
+  display: grid; place-items: center; transition: opacity var(--t-ui) var(--ease);
+}
+.hotspot::before { content: ""; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid var(--ink); background: color-mix(in oklab, var(--bg) 55%, transparent); box-sizing: border-box; }
+.hotspot.is-selected::before { border-color: var(--signal); background: var(--signal); }
+.hotspot.is-occluded { opacity: 0; pointer-events: none; }
+.hotspot .hs-label {
+  position: absolute; inset-inline-start: 34px; inset-block-start: 50%; translate: 0 -50%; white-space: nowrap;
+  font-family: var(--font-sans); font-size: .875rem; font-weight: 600; color: var(--ink);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; opacity: 0; pointer-events: none;
+}
+.hotspot:hover .hs-label, .hotspot:focus-visible .hs-label, .hotspots.show-labels .hs-label, .hotspot.is-selected .hs-label { opacity: 1; }
+.hotspots.show-labels .hotspot::before { opacity: .9; }
+
+.viewer-hint {
+  position: absolute; inset-inline-start: 50%; inset-block-start: 16px; translate: -50% 0; margin: 0;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: .9375rem; pointer-events: none;
+}
+.viewer-off {
+  position: absolute; inset-inline: 12px; inset-block-end: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+}
+.viewer-caption {
+  position: absolute; inset-inline: 12px; inset-block-end: 12px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 14px; font-size: .9375rem; max-inline-size: 60ch;
+}
+.release-stills { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; background: var(--bg-2); align-content: center; }
+.release-stills[hidden] { display: none; }
+.release-stills canvas { inline-size: 100%; block-size: auto; border: 1px solid var(--line); }
+.viewer-stage .note { margin-block-start: 10px; }
+.viewer-keys { margin-block-start: 12px; }
+.viewer-keys summary { cursor: pointer; min-block-size: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: .875em; }
+
+/* Control rail */
+.viewer-controls { display: grid; gap: 18px; }
+.vc-group { display: grid; gap: 8px; }
+.vc-label { font-weight: 650; font-size: .9375rem; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.vc-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.vc-range { display: flex; align-items: center; gap: 12px; }
+.vc-range input { flex: 1; }
+.vc-range output { min-inline-size: 4ch; text-align: end; font-weight: 600; }
+@media (max-width: 599.98px) {
+  /* Mobile: one horizontally scrollable strip of controls under the canvas. */
+  .viewer-controls { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; padding-block-end: 8px; scroll-snap-type: x proximity; }
+  .vc-group { flex: none; scroll-snap-align: start; }
+  .seg, .vc-row { flex-wrap: nowrap; }
+  .vc-range { inline-size: 220px; }
+}
+.viewer-panel { margin-block-start: 22px; border-block-start: 1px solid var(--line); padding-block-start: 16px; }
+.viewer-panel h3 { margin-block-end: 8px; }
+.panel-spec { font-size: .9375rem; margin-block: 10px 14px; }
+.parts-h { font-size: 1.125rem; margin-block: 0 8px; }
+.parts-list { margin: 0 0 18px; padding-inline-start: 1.1em; font-size: .9375rem; }
+.parts-list li + li { margin-block-start: 6px; }
+.parts-list .mono { font-size: .875rem; }
+.sr-parts.visually-hidden-until-focus { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr-parts.visually-hidden-until-focus:focus-within { position: static; inline-size: auto; block-size: auto; clip-path: none; white-space: normal; display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 12px; }
+/* Positions are physical (projected from 3D), so this layer is always LTR. */
+.hotspots, .chart3d-labels { direction: ltr; }
+.scene-label {
+  position: absolute; inset-inline-start: 0; inset-block-start: 0; left: 0; translate: -50% -50%; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-mono); font-size: .8125rem; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+}
+.gl-snapshot { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.viewer-gl, .chart3d-gl { touch-action: pan-x pan-y; }
+@media print { .viewer-gl, .chart3d-gl, .hotspots, .chart3d-labels { display: none !important; } .poster, .chart3d-poster { display: grid !important; } }

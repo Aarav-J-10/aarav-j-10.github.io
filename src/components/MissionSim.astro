@@ -1,0 +1,48 @@
+---
+import '../styles/components/sim.css';
+---
+<section class="band" id="safety" aria-labelledby="safety-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="c1-7 band-head">
+        <h2 id="safety-h">The next generation refuses to drop on old information.</h2>
+        <p>Our prototype relies on the operator's judgement at the moment of release. The next generation adds two safety designs. A frame-fresh interlock will only power the release when the operator's approval is still valid and the camera frame is a fraction of a second old. A single-use release will hold energy for exactly one drop, so a software fault can't cause a second one.</p>
+        <p><span class="status-label">Design stage</span></p>
+      </div>
+    </div>
+    <div class="sim grid" data-exhibit="sim">
+      <form class="sim-controls c1-6" aria-label="Interlock inputs" onsubmit="return false">
+        <div class="sim-field sim-switch">
+          <input type="checkbox" id="sim-approval" role="switch" checked data-k="approval" />
+          <label for="sim-approval">Operator approval: <span data-out="approval">valid</span></label>
+        </div>
+        <div class="sim-field">
+          <label for="sim-age">Age of the scene-check frame</label>
+          <input type="range" id="sim-age" min="0" max="1000" step="10" value="120" data-k="age" aria-describedby="sim-age-out" />
+          <output id="sim-age-out" class="mono" for="sim-age" data-out="age">120 ms</output>
+        </div>
+        <div class="sim-field sim-switch">
+          <input type="checkbox" id="sim-person" role="switch" data-k="person" />
+          <label for="sim-person">Person inside the drop circle: <span data-out="person">no</span></label>
+        </div>
+        <div class="sim-field">
+          <label for="sim-speed">Ground speed</label>
+          <input type="range" id="sim-speed" min="0" max="2" step="0.1" value="0.2" data-k="speed" aria-describedby="sim-speed-out" />
+          <output id="sim-speed-out" class="mono" for="sim-speed" data-out="speed">0.2 m/s</output>
+        </div>
+        <div class="sim-field">
+          <label for="sim-height">Height above ground</label>
+          <input type="range" id="sim-height" min="1" max="15" step="1" value="5" data-k="height" aria-describedby="sim-height-out" />
+          <output id="sim-height-out" class="mono" for="sim-height" data-out="height">5 m</output>
+        </div>
+      </form>
+      <div class="sim-status c7-12">
+        <div class="sim-readout" role="status" aria-live="polite" aria-atomic="true" data-readout>
+          <p class="sim-state is-go mono-readout" data-state>RELEASE PERMITTED</p>
+          <ul class="sim-fails" data-fails></ul>
+        </div>
+        <p class="note">Illustration of the planned interlock logic. Design stage; not flight data.</p>
+      </div>
+    </div>
+  </div>
+</section>

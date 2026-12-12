@@ -1,0 +1,29 @@
+---
+import '../styles/components/splitflap.css';
+import { facts } from '../lib/site';
+const crest = facts.honours.find((h) => h.id === 'crest-gold')!;
+const t = facts.test_results;
+const w = facts.work_log;
+// Readouts and labels from MASTER_PROMPT Part F; numbers from facts.json.
+const cells = [
+  { value: 'CREST GOLD', sr: '', label: `${crest.name}, project ${crest.project_code}`, href: '/evidence#crest-email' },
+  { value: 'STAGE 2', sr: '', label: 'Conrad Challenge 2026-27: advanced to the Innovation Stage', href: '/evidence#conrad-email' },
+  { value: `${w.hours_total} H`, sr: `${w.hours_total} hours.`, label: 'Hours of logged build and test work, Aug 2024 to Aug 2025', href: '/evidence#build-log' },
+  { value: `${t.successful_deliveries}/${t.delivery_test_flights}`, sr: `${t.successful_deliveries} of ${t.delivery_test_flights}.`, label: 'Test deliveries landed in the target zone', href: '/evidence' },
+  { value: '0.6 M', sr: '0.6 m.', label: 'Drop error at a 1 m release height', href: '/evidence#drop-error' },
+];
+---
+<section class="proof band band--alt" aria-label="Verified numbers">
+  <div class="wrap">
+    <ul role="list" class="proof-grid" data-exhibit="splitflap">
+      {cells.map((c) => (
+        <li>
+          <a class="proof-cell" href={c.href}>
+            <span class="flap mono-readout" aria-hidden="true" data-value={c.value}>{c.value}</span>
+            <span class="proof-label">{c.sr && <span class="visually-hidden">{c.sr} </span>}{c.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

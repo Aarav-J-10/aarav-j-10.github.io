@@ -1,0 +1,130 @@
+---
+// Hand-built isometric system diagram (30° projection on one ground tile, 1100 x 560).
+// Shapes are generated from world coordinates here at build time; labels are HTML on top.
+import '../styles/components/iso.css';
+
+const S = 25; // px per world unit
+const OX = 430, OY = 150;
+const C = Math.cos(Math.PI / 6), H = 0.5;
+type V = [number, number, number];
+const p = ([x, y, z]: V): [number, number] => [OX + (x - y) * C * S, OY + (x + y) * H * S - z * S];
+const pts = (vs: V[]) => vs.map((v) => p(v).map((n) => n.toFixed(1)).join(',')).join(' ');
+const poly = (vs: V[], cls: string) => `<polygon class="${cls}" points="${pts(vs)}"/>`;
+const line = (a: V, b: V, cls: string) => { const [x1, y1] = p(a), [x2, y2] = p(b); return `<line class="${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; };
+const ring = (cx: number, cy: number, z: number, r: number, cls: string, n = 40) =>
+  poly(Array.from({ length: n }, (_, i) => [cx + r * Math.cos((i / n) * Math.PI * 2), cy + r * Math.sin((i / n) * Math.PI * 2), z] as V), cls);
+/** An axis-aligned box: top and the two visible side faces. */
+function box(x: number, y: number, z: number, dx: number, dy: number, dz: number, cls = 'iso-solid') {
+  const top = poly([[x, y, z + dz], [x + dx, y, z + dz], [x + dx, y + dy, z + dz], [x, y + dy, z + dz]], `${cls} f-top`);
+  const front = poly([[x, y + dy, z], [x + dx, y + dy, z], [x + dx, y + dy, z + dz], [x, y + dy, z + dz]], `${cls} f-left`);
+  const side = poly([[x + dx, y, z], [x + dx, y + dy, z], [x + dx, y + dy, z + dz], [x + dx, y, z + dz]], `${cls} f-right`);
+  return front + side + top;
+}
+function person(x: number, y: number, cls = 'iso-solid') {
+  const [hx, hy] = p([x + 0.15, y + 0.15, 1.55]);
+  return box(x, y, 0, 0.3, 0.3, 1.25, cls) + `<circle class="${cls} f-top" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(0.2 * S).toFixed(1)}"/>`;
+}
+
+// Ground tile with a thin slab edge
+const ground =
+  poly([[0, 0, 0], [22, 0, 0], [22, 10, 0], [0, 10, 0]], 'iso-ground') +
+  poly([[0, 10, 0], [22, 10, 0], [22, 10, -0.6], [0, 10, -0.6]], 'iso-slab') +
+  poly([[22, 0, 0], [22, 10, 0], [22, 10, -0.6], [22, 0, -0.6]], 'iso-slab');
+
+// Uneven ground near the drop zone: low mounds
+const mounds = [[15.2, 1.4, 0.9], [20.6, 6.6, 0.8], [16.4, 7.2, 0.6], [20.9, 1.6, 0.55]]
+  .map(([x, y, r]) => ring(x, y, 0.02, r, 'iso-mound', 24) + ring(x, y, 0.22, r * 0.55, 'iso-mound', 24)).join('');
+
+// Drop zone at (18, 4): marked circle and a cross; a small figure stands outside it.
+const DZ: V = [18, 4, 0];
+const dropZone = ring(18, 4, 0.03, 2.2, 'iso-zone') + line([17.4, 4, 0.03], [18.6, 4, 0.03], 'iso-zone-mark') + line([18, 3.4, 0.03], [18, 4.6, 0.03], 'iso-zone-mark');
+const bystander = person(15.4, 7.6);
+
+// Ground station at the front centre: folding table, laptop, operator with a transmitter.
+const table =
+  [[7.1, 6.3], [9.1, 6.3], [7.1, 7.5], [9.1, 7.5]].map(([x, y]) => line([x, y, 0], [x, y, 1.0], 'iso-edge')).join('') +
+  box(7, 6.2, 1.0, 2.2, 1.4, 0.12);
+const laptop = box(7.4, 6.5, 1.12, 1.0, 0.7, 0.05, 'iso-solid-2') +
+  poly([[7.4, 6.5, 1.17], [8.4, 6.5, 1.17], [8.4, 6.42, 1.85], [7.4, 6.42, 1.85]], 'iso-screen');
+const operator = person(9.9, 7.7) + box(9.75, 7.55, 0.95, 0.35, 0.18, 0.22, 'iso-solid-2');
+
+// Scout drone (small ducted quad) at the upper left, hovering.
+const SC: V = [3.2, 2.2, 4.4];
+const scout =
+  line([SC[0], SC[1], 0], [SC[0], SC[1], SC[2] - 0.1], 'iso-shadowline') +
+  box(SC[0] - 0.45, SC[1] - 0.45, SC[2], 0.9, 0.9, 0.12, 'iso-solid-2') +
+  [[-0.75, -0.75], [0.75, -0.75], [-0.75, 0.75], [0.75, 0.75]].map(([dx, dy]) =>
+    ring(SC[0] + dx, SC[1] + dy, SC[2] + 0.05, 0.55, 'iso-duct', 28) + ring(SC[0] + dx, SC[1] + dy, SC[2] + 0.28, 0.55, 'iso-duct', 28)).join('');
+const beam = line([SC[0] + 0.3, SC[1] + 0.3, SC[2]], [7.9, 6.46, 1.6], 'iso-beam');
+
+// Delivery drone above the drop zone (X frame, 4 rotors, package below).
+const DD: V = [18, 4, 4.3];
+const arms = [[-1.3, -1.3], [1.3, 1.3], [1.3, -1.3], [-1.3, 1.3]] as const;
+const delivery =
+  line([DD[0], DD[1], 0], [DD[0], DD[1], DD[2] - 0.9], 'iso-drop') +
+  line([DD[0] - 1.3, DD[1] - 1.3, DD[2]], [DD[0] + 1.3, DD[1] + 1.3, DD[2]], 'iso-arm') +
+  line([DD[0] + 1.3, DD[1] - 1.3, DD[2]], [DD[0] - 1.3, DD[1] + 1.3, DD[2]], 'iso-arm') +
+  box(DD[0] - 0.5, DD[1] - 0.5, DD[2] - 0.1, 1.0, 1.0, 0.3, 'iso-solid-2') +
+  arms.map(([dx, dy]) => ring(DD[0] + dx, DD[1] + dy, DD[2] + 0.22, 0.85, 'iso-rotor', 28)).join('') +
+  line([DD[0], DD[1], DD[2] - 0.1], [DD[0], DD[1], DD[2] - 0.55], 'iso-edge') +
+  box(DD[0] - 0.25, DD[1] - 0.2, DD[2] - 0.9, 0.5, 0.4, 0.35, 'iso-package');
+// Delivery path (the only --signal in the diagram): from the station up and across to the drone.
+const path = (() => {
+  const a = p([9.2, 6.9, 1.3]), b = p([12.5, 5.3, 4.3]), c = p([DD[0] - 0.8, DD[1] + 0.2, DD[2]]);
+  return `<polyline class="iso-path" points="${[a, b, c].map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ')}"/>`;
+})();
+
+// Labels: [part, text, anchor (world), label position (viewBox px)]
+const labels: { part: string; text: string; at: V; to: [number, number] }[] = [
+  { part: 'scout', text: 'Scout drone', at: [SC[0] - 0.6, SC[1] - 1.2, SC[2] + 0.3], to: [150, 60] },
+  { part: 'station', text: 'Ground station', at: [7.2, 7.4, 1.1], to: [180, 470] },
+  { part: 'operator', text: 'Operator', at: [10.05, 7.85, 1.6], to: [500, 520] },
+  { part: 'delivery', text: 'Delivery drone', at: [DD[0] + 1.3, DD[1] - 1.3, DD[2] + 0.3], to: [930, 60] },
+  { part: 'zone', text: 'Drop zone', at: [19.6, 5.6, 0], to: [960, 470] },
+];
+const leaders = labels.map((l) => {
+  const [x1, y1] = p(l.at);
+  return `<line class="iso-leader" data-part="${l.part}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${l.to[0]}" y2="${l.to[1]}"/><circle class="iso-leader-dot" data-part="${l.part}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3"/>`;
+}).join('');
+
+const svg = `
+<g class="iso-base">${ground}${mounds}</g>
+<g data-part="zone">${dropZone}${bystander}</g>
+<g data-part="station">${table}${laptop}</g>
+<g data-part="operator">${operator}</g>
+<g data-part="scout">${scout}${beam}</g>
+<g data-part="delivery">${path}${delivery}</g>
+<g class="iso-leaders">${leaders}</g>`;
+
+const steps = [
+  { parts: 'scout', h: 'Scout.', t: 'A pilot flies the small scout drone over the area and streams live video and LiDAR distance to the ground station.' },
+  { parts: 'station operator zone', h: 'Assess.', t: 'The operator checks the drop zone for three things: how flat it is, what the surface is, and how close the nearest obstacle is.' },
+  { parts: 'operator station', h: 'Approve or abort.', t: 'The operator gives a go or calls the mission off. Nothing flies without that decision.' },
+  { parts: 'delivery', h: 'Deliver.', t: 'The delivery drone flies to the approved point on GPS, using its LiDAR to keep clear of obstacles.' },
+  { parts: 'delivery zone', h: 'Release.', t: 'Over the zone, a servo slides the latch rod back and the package drops.' },
+];
+---
+<section class="band band--alt" id="mission" aria-labelledby="mission-h">
+  <div class="wrap">
+    <h2 id="mission-h">How a mission runs.</h2>
+    <figure class="iso" data-exhibit="iso">
+      <div class="iso-stage">
+        <svg viewBox="0 0 1100 560" role="img" aria-labelledby="iso-desc" focusable="false">
+          <desc id="iso-desc">Isometric diagram on one ground tile. At the upper left, the small scout drone streams video to a ground station: a laptop on a folding table with an operator holding a transmitter. At the right, the delivery drone hovers above a drop zone marked on uneven ground, with a person standing outside the circle.</desc>
+          <Fragment set:html={svg} />
+        </svg>
+        {labels.map((l) => (
+          <span class="iso-label" data-part={l.part} style={`inset-inline-start:${(l.to[0] / 1100) * 100}%;inset-block-start:${(l.to[1] / 560) * 100}%`} aria-hidden="true">{l.text}</span>
+        ))}
+      </div>
+    </figure>
+    <ol class="iso-steps" role="list">
+      {steps.map((s) => (
+        <li class="iso-step" tabindex="0" data-parts={s.parts}>
+          <h3>{s.h}</h3>
+          <p>{s.t}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

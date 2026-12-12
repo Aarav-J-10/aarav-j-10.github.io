@@ -1,0 +1,42 @@
+{
+  "name": "skyrelief-sentinel-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "assets": "node scripts/prebuild.mjs",
+    "models": "node scripts/build-models.mjs",
+    "brand": "node scripts/build-brand.mjs",
+    "build": "node scripts/prebuild.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "lint": "bash scripts/slop-lint.sh src && bash scripts/slop-lint.sh dist",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@google/model-viewer": "4.4.0",
+    "astro": "5.18.2",
+    "three": "0.183.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@types/three": "0.183.1",
+    "astro-pagefind": "2.0.1",
+    "docx": "9.16.2",
+    "draco3dgltf": "1.5.9",
+    "fflate": "0.8.4",
+    "fontkit": "3.0.0",
+    "pagefind": "1.6.0",
+    "potrace": "2.1.8",
+    "sharp": "0.34.5",
+    "typescript": "5.9.3"
+  }
+}

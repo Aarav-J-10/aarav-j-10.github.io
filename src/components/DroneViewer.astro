@@ -1,0 +1,170 @@
+---
+// "Hold the drone": interactive 3D viewer of both drones. The static state (and the poster
+// while it loads) is the build photo with the part list as plain HTML.
+import '../styles/components/viewer.css';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import parts from '../data/parts.json';
+import { evidenceById } from '../lib/data';
+import { facts } from '../lib/site';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props { id?: string; full?: boolean; heading?: string; body?: string }
+const {
+  id = 'viewer',
+  full = false,
+  heading = 'Pick it up and turn it over.',
+  body = "Both drones, modelled part by part. Drag to rotate, pinch or use the buttons to zoom, and pull it apart to see how it's built.",
+} = Astro.props;
+const delivery = Object.entries(parts.delivery).filter(([k]) => !k.startsWith('_'));
+const scout = Object.entries(parts.scout).filter(([k]) => !k.startsWith('_'));
+
+// The spec line in the part panel must be an exact facts.json -> hardware line (or empty).
+const hardware = new Set([...facts.hardware.delivery_drone, ...facts.hardware.scout_drone]);
+for (const [k, p] of [...delivery, ...scout]) {
+  if (p.spec && !hardware.has(p.spec)) throw new Error(`parts.json ${k}: spec is not a facts.json hardware line: ${p.spec}`);
+}
+
+const top = evidenceById('drone-top')!;
+const scoutPhoto = evidenceById('scout')!;
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,jpeg,png}', { eager: true });
+const photoMap: Record<string, { src: string; alt: string }> = {};
+for (const k of new Set([...delivery, ...scout].map(([, p]) => p.photo))) {
+  const e = evidenceById(k)!;
+  const meta = images[`/src/${e.file}`].default;
+  const img = await getImage({ src: meta, width: Math.min(meta.width, 1600), format: 'jpg' });
+  photoMap[k] = { src: img.src, alt: e.alt };
+}
+// Optional files: a 3D scan replaces the spec model behind a toggle; USDZ enables iOS AR.
+const pub = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', 'models', f));
+const models = {
+  delivery: '/models/delivery.glb',
+  scout: '/models/scout.glb',
+  deliveryScan: pub('delivery-scan.glb') ? '/models/delivery-scan.glb' : '',
+  scoutScan: pub('scout-scan.glb') ? '/models/scout-scan.glb' : '',
+  deliveryUsdz: pub('delivery.usdz') ? '/models/delivery.usdz' : '',
+  scoutUsdz: pub('scout.usdz') ? '/models/scout.usdz' : '',
+};
+---
+<section class:list={['band band--alt viewer-band', { 'viewer-band--full': full }]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <div class="grid">
+      <div class="c1-7 band-head">
+        <h2 id={`${id}-h`}>{heading}</h2>
+        <p>{body}</p>
+      </div>
+    </div>
+    <div class="viewer" data-exhibit="viewer" data-margin="600px" data-photos={JSON.stringify(photoMap)} data-models={JSON.stringify(models)} data-viewer-id={id}>
+      <div class="viewer-stage">
+        <div class="viewer-frame" data-frame>
+          <div class="poster" data-poster>
+            <Photo src="photos/drone-top.jpg" alt={top.alt} sizes="(min-width: 1024px) 860px, 100vw" widths={[400, 728]} class="poster-photo" data-model-poster="delivery" />
+            <Photo src="photos/scout.jpg" alt={scoutPhoto.alt} sizes="(min-width: 1024px) 860px, 100vw" widths={[400, 537]} class="poster-photo" style="display:none" data-model-poster="scout" />
+            <div class="poster-progress" aria-hidden="true"><span data-progress></span></div>
+          </div>
+          <div class="viewer-gl" data-gl hidden></div>
+          <div class="hotspots" data-hotspots aria-hidden="true"></div>
+          <p class="viewer-hint" hidden data-hint aria-hidden="true"></p>
+          <div class="viewer-off" hidden data-off>
+            <p>3D view is off on this connection.</p>
+            <button type="button" class="ctl" data-load-anyway>Load 3D anyway</button>
+          </div>
+          <div class="viewer-caption" hidden data-release-caption>
+            <p>The MG90S servo turns, slides the rod back, and the loop holding the box slips free.</p>
+          </div>
+          <div class="release-stills" hidden data-release-stills>
+            <figure><canvas data-still="before" width="400" height="250"></canvas><figcaption>Before release</figcaption></figure>
+            <figure><canvas data-still="after" width="400" height="250"></canvas><figcaption>After release</figcaption></figure>
+          </div>
+        </div>
+        <p class="note">3D model built from part specifications and our build photos. Dimensions are approximate until we finish measuring the drones.</p>
+        <details class="viewer-keys js-only">
+          <summary>Keyboard controls</summary>
+          <p>Select the 3D view with Tab first.</p>
+          <ul class="plain-list">
+            <li><kbd>Arrow keys</kbd>: rotate 10°</li>
+            <li><kbd>+</kbd> and <kbd>−</kbd>: zoom</li>
+            <li><kbd>1</kbd> to <kbd>4</kbd>: top, front, side and three-quarter views</li>
+            <li><kbd>E</kbd>: pull apart or put back together</li>
+            <li><kbd>R</kbd>: reset the view</li>
+            <li><kbd>Esc</kbd>: leave the 3D view</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="viewer-side">
+        <div class="viewer-controls js-only" data-controls>
+          <div class="vc-group" role="radiogroup" aria-label="Model">
+            <span class="vc-label" aria-hidden="true">Model</span>
+            <div class="seg">
+              <button type="button" class="ctl" role="radio" aria-checked="true" data-model="delivery">Delivery drone</button>
+              <button type="button" class="ctl" role="radio" aria-checked="false" data-model="scout">Scout drone</button>
+              <button type="button" class="ctl" role="radio" aria-checked="false" data-model="both">Side by side</button>
+            </div>
+          </div>
+          <div class="vc-group" role="group" aria-label="View">
+            <span class="vc-label" aria-hidden="true">View</span>
+            <div class="seg">
+              <button type="button" class="ctl" data-view="top">Top</button>
+              <button type="button" class="ctl" data-view="front">Front</button>
+              <button type="button" class="ctl" data-view="side">Side</button>
+              <button type="button" class="ctl" data-view="three">Three-quarter</button>
+            </div>
+          </div>
+          <div class="vc-group" role="radiogroup" aria-label="Display mode">
+            <span class="vc-label" aria-hidden="true">Display</span>
+            <div class="seg">
+              <button type="button" class="ctl" role="radio" aria-checked="true" data-mode="solid">Solid</button>
+              <button type="button" class="ctl" role="radio" aria-checked="false" data-mode="wire">Wireframe</button>
+              <button type="button" class="ctl" role="radio" aria-checked="false" data-mode="xray">X-ray</button>
+              <button type="button" class="ctl" role="radio" aria-checked="false" data-mode="blueprint">Blueprint</button>
+            </div>
+          </div>
+          <div class="vc-group">
+            <label class="vc-label" for={`${id}-explode`}>Pull it apart</label>
+            <div class="vc-range">
+              <input type="range" id={`${id}-explode`} min="0" max="100" step="1" value="0" data-explode aria-valuetext="0%" />
+              <output class="mono" data-explode-out for={`${id}-explode`}>0%</output>
+            </div>
+          </div>
+          <div class="vc-group vc-row">
+            <button type="button" class="ctl" aria-pressed="false" data-spin>Spin propellers</button>
+            <button type="button" class="ctl" data-release>Release payload</button>
+            <button type="button" class="ctl" data-release-reset hidden>Reset</button>
+          </div>
+          <div class="vc-group vc-row">
+            <button type="button" class="ctl" data-zoom="in"><Icon name="plus" /><span class="visually-hidden">Zoom in</span></button>
+            <button type="button" class="ctl" data-zoom="out"><Icon name="minus" /><span class="visually-hidden">Zoom out</span></button>
+            <button type="button" class="ctl" data-reset>Reset view</button>
+            <button type="button" class="ctl" data-source hidden>Model: Built from specs</button>
+            <button type="button" class="ctl" data-ar hidden>View in your room</button>
+          </div>
+        </div>
+
+        <div class="viewer-panel" data-panel>
+          <div data-panel-detail hidden>
+            <h3 data-panel-name></h3>
+            <p data-panel-job></p>
+            <p class="mono panel-spec" data-panel-spec></p>
+            <button type="button" class="ctl" data-panel-photo>See it in the photo</button>
+          </div>
+          <div class="parts-static" data-parts-static>
+            <h3 class="parts-h">Parts of the delivery drone</h3>
+            <ul class="parts-list" data-parts-model="delivery">
+              {delivery.map(([, p]) => <li><strong>{p.name}.</strong> {p.job}{p.spec && <span class="mono"> {p.spec}</span>}</li>)}
+            </ul>
+            <h3 class="parts-h">Parts of the scout drone</h3>
+            <ul class="parts-list" data-parts-model="scout">
+              {scout.map(([, p]) => <li><strong>{p.name}.</strong> {p.job}{p.spec && <span class="mono"> {p.spec}</span>}</li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="sr-parts visually-hidden-until-focus" data-sr-parts></div>
+        <p class="visually-hidden" role="status" aria-live="polite" data-announce></p>
+      </div>
+    </div>
+  </div>
+</section>

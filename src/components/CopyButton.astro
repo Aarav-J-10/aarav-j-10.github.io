@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props { text?: string; target?: string; label?: string; class?: string }
+const { text, target, label = 'Copy', class: cls = '' } = Astro.props;
+---
+<span class:list={['copy-wrap', cls]}>
+  <button type="button" class="ctl copy-btn js-only" data-copy={text} data-copy-target={target}>
+    <Icon name="copy" />
+    <span data-copy-label>{label}</span>
+  </button>
+  <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
+</span>
+<style is:global>
+  .copy-wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  html.js .copy-wrap .copy-btn.js-only { display: inline-flex; }
+  .copy-status { font-size: .875rem; }
+  .copy-status:empty { display: none; }
+</style>

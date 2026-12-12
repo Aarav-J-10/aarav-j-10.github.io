@@ -1,0 +1,83 @@
+---
+// "From the workbench": a photo mosaic from the build. Each photo opens in the lightbox.
+import Photo from './Photo.astro';
+import { evidenceById } from '../lib/data';
+
+type Size = 'big' | 'tall' | 'wide' | 'one';
+interface Item { id: string; cap: string; size: Size; position?: string }
+interface Props { id?: string; heading?: string; intro?: string; items?: Item[]; alt?: boolean }
+const HOME: Item[] = [
+  { id: 'bench-props', cap: 'Propellers on, ready for the first checks.', size: 'big', position: '50% 45%' },
+  { id: 'held-up', cap: 'Holding the finished frame up by one arm.', size: 'tall', position: '50% 40%' },
+  { id: 'frame-on-desk', cap: 'Frame together, electronics still to come.', size: 'tall', position: '50% 35%' },
+  { id: 'assembly-desk', cap: 'Fitting the arms to the centre plates.', size: 'wide', position: '50% 45%' },
+  { id: 'esc-arms', cap: 'ESCs soldered to the power board.', size: 'one', position: '45% 40%' },
+  { id: 'parts-tin', cap: 'The parts tin.', size: 'one', position: '50% 50%' },
+  { id: 'workbench-wide', cap: 'The workbench, halfway through.', size: 'wide', position: '50% 55%' },
+  { id: 'compass-calibration', cap: 'Calibrating the compass in Mission Planner.', size: 'wide', position: '50% 50%' },
+];
+const {
+  id = 'workbench',
+  heading = 'From the workbench.',
+  intro = 'Photos from the build, from loose parts on a desk to compass calibration.',
+  items = HOME,
+  alt = false,
+} = Astro.props;
+const tiles = items.map((it) => {
+  const e = evidenceById(it.id);
+  if (!e) throw new Error(`Workshop: no evidence item ${it.id}`);
+  return { ...it, src: e.file.replace(/^assets\//, ''), alt: e.alt, title: e.title };
+});
+const sizes: Record<Size, string> = {
+  big: '(min-width: 960px) 600px, 100vw',
+  wide: '(min-width: 960px) 600px, 100vw',
+  tall: '(min-width: 960px) 300px, 50vw',
+  one: '(min-width: 960px) 300px, 50vw',
+};
+---
+<section class:list={['band', 'workshop-band', { 'band--alt': alt }]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <div class="grid">
+      <div class="c1-7 band-head">
+        <h2 id={`${id}-h`}>{heading}</h2>
+        <p>{intro}</p>
+      </div>
+    </div>
+    <ul class="ws-grid" role="list">
+      {tiles.map((t) => (
+        <li class={`ws-tile ws-${t.size}`}>
+          <figure>
+            <button type="button" class="ws-trigger" data-exhibit="lightbox" aria-label={`Enlarge: ${t.title}`}>
+              <Photo src={t.src} alt={t.alt} position={t.position} sizes={sizes[t.size]} widths={t.size === 'big' || t.size === 'wide' ? [480, 800, 1200, 1600] : [360, 600, 900]} class="ws-photo" />
+            </button>
+            <figcaption>{t.cap}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ws-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; grid-auto-flow: dense; margin-block-start: 8px; }
+  @media (min-width: 760px) { .ws-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(170px, 17vw, 230px); gap: 16px; } }
+  .ws-big { grid-column: span 2; grid-row: span 2; }
+  .ws-tall { grid-row: span 2; }
+  .ws-wide { grid-column: span 2; }
+  .ws-tile figure { position: relative; block-size: 100%; margin: 0; }
+  .ws-trigger { display: block; inline-size: 100%; block-size: 100%; padding: 0; border: 1px solid var(--line); background: var(--bg-2); cursor: zoom-in; overflow: hidden; }
+  .ws-trigger :global(.ws-photo) { inline-size: 100%; block-size: 100%; }
+  .ws-trigger :global(.ws-photo picture) { display: block; block-size: 100%; }
+  .ws-trigger :global(.ws-photo img) { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 600ms var(--ease), filter var(--t-hover) var(--ease); filter: saturate(.92); }
+  @media (hover: hover) {
+    .ws-trigger:hover { border-color: var(--ink); }
+    .ws-trigger:hover :global(.ws-photo img) { transform: scale(1.03); filter: saturate(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ws-trigger :global(.ws-photo img) { transition: none; } .ws-trigger:hover :global(.ws-photo img) { transform: none; } }
+  .ws-tile figcaption {
+    position: absolute; inset-inline-start: 8px; inset-block-end: 8px; max-inline-size: calc(100% - 16px); pointer-events: none;
+    background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-size: .8125rem; line-height: 1.35;
+  }
+  @media (max-width: 759px) { .ws-one figcaption, .ws-tall figcaption { font-size: .75rem; } }
+  @media print { .ws-grid { grid-auto-rows: 140px; } .ws-tile figcaption { position: static; border: 0; padding: 4px 0 0; } }
+</style>

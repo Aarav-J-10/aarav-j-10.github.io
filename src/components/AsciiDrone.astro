@@ -1,0 +1,33 @@
+---
+// X-frame quad seen from above, for the footer and (tilted) the 404 page. Decorative.
+interface Props { tilted?: boolean }
+const { tilted = false } = Astro.props;
+const art = String.raw`
+    .-"""-.                       .-"""-.
+   /   |   \                     /   |   \
+  |----+----|                   |----+----|
+   \   |   /                     \   |   /
+    '-._.-'\\                   //'-._.-'
+            \\                 //
+              \\   _______   //
+                \\|.-----.|//
+                  ||  P  ||
+                  ||_____||
+                //|_______|\\
+              //      |      \\
+            //        o        \\
+    .-"""-.//                   \\.-"""-.
+   /   |   \                     /   |   \
+  |----+----|                   |----+----|
+   \   |   /                     \   |   /
+    '-._.-'                       '-._.-'`.replace(/^\n/, '');
+---
+<pre class:list={['ascii-drone', { 'ascii-drone--tilted': tilted }]} aria-hidden="true">{art}</pre>
+<style>
+  .ascii-drone {
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.2; color: var(--ink-2);
+    margin: 0 auto; inline-size: max-content; max-inline-size: 100%; overflow: hidden; direction: ltr; unicode-bidi: isolate;
+  }
+  .ascii-drone--tilted { transform: rotate(-9deg); margin-block: 24px; }
+  @media (max-width: 380px) { .ascii-drone { font-size: 9px; } }
+</style>

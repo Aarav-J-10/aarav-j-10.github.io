@@ -1,0 +1,34 @@
+---
+// Gradient-mesh band: four large radial gradients drifting over 60s; text on a solid --bg panel.
+---
+<section class="mesh-band" id="partner" aria-labelledby="partner-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="mesh-panel c1-7">
+        <h2 id="partner-h">Help us test this where it matters.</h2>
+        <p>We're looking for disaster-response agencies, NGOs, hospitals and researchers to review the design and host supervised trials.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/partners#form">Become a pilot partner</a>
+          <a class="btn btn--secondary" href="/press-kit/support-letter-template.docx" download>Download the support-letter template</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .mesh-band { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--section-pad); border-block-start: 1px solid var(--line); background: var(--bg-2); }
+  .mesh-band::before {
+    content: ""; position: absolute; inset: -25%; z-index: -1;
+    background:
+      radial-gradient(40% 50% at 20% 30%, color-mix(in oklab, var(--signal) 35%, transparent), transparent 70%),
+      radial-gradient(45% 55% at 80% 20%, color-mix(in oklab, #FFB38A 25%, transparent), transparent 70%),
+      radial-gradient(50% 60% at 70% 80%, var(--bg-2), transparent 70%),
+      radial-gradient(55% 55% at 30% 85%, #3A1D12, transparent 70%);
+    animation: mesh-drift 60s ease-in-out infinite alternate;
+  }
+  .mesh-band.is-paused::before { animation-play-state: paused; }
+  @keyframes mesh-drift { to { transform: translate3d(6%, -4%, 0) rotate(8deg) scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .mesh-band::before { animation: none; } }
+  .mesh-panel { background: var(--bg); padding: clamp(24px, 4vw, 48px); }
+  .mesh-panel p { margin-block-start: 18px; }
+</style>

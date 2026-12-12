@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/components/evidence.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { facts, isTodo, hasTodo, recordTodo } from '../lib/site';
+import { evidence } from '../lib/data';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,jpeg,png}', { eager: true });
+type Row = { id: string; type: string; title: string; date: string; kind: 'image' | 'csv' | 'pdf' | 'todo'; href: string; alt: string; size?: string };
+const rows: Row[] = [];
+for (const e of evidence) {
+  if (isTodo(e.file) || hasTodo(e.title)) {
+    recordTodo(e.title.replace(/^TODO:\s*/, ''), '/evidence');
+    continue;
+  }
+  if (/\.(jpe?g|png)$/i.test(e.file)) {
+    const meta = images[`/src/${e.file}`]?.default;
+    if (!meta) throw new Error(`evidence: missing image ${e.file}`);
+    const img = await getImage({ src: meta, width: Math.min(meta.width, 1600), format: e.file.endsWith('.png') ? 'png' : 'jpg' });
+    rows.push({ id: e.id, type: e.type, title: e.title, date: e.date, kind: 'image', href: img.src, alt: e.alt });
+  } else if (e.file.endsWith('.csv')) {
+    rows.push({ id: e.id, type: e.type, title: e.title, date: e.date, kind: 'csv', href: `/${e.file}`, alt: e.alt });
+  } else if (e.file.endsWith('.pdf')) {
+    rows.push({ id: e.id, type: e.type, title: e.title, date: e.date, kind: 'pdf', href: encodeURI(`/docs/${e.file.split('/').pop()}`), alt: e.alt });
+  }
+}
+const types = [...new Set(rows.map((r) => r.type))];
+---
+<Base title="Evidence locker | SkyRelief Sentinel" description="Every number on the SkyRelief Sentinel site links here: award emails, the build log, drop-error data, wiring diagram and build photos." og="evidence">
+  <section class="band evidence-page" data-exhibit="evidence">
+    <div class="wrap">
+      <div class="grid">
+        <div class="c1-8 band-head">
+          <h1>Evidence locker.</h1>
+          <p class="lead">Every number on this site links here. If you can't find the proof for a claim, tell us and we'll remove the claim.</p>
+        </div>
+      </div>
+      <div class="ev-tools js-only">
+        <label class="visually-hidden" for="ev-filter">Filter the evidence by title</label>
+        <input id="ev-filter" type="search" class="ev-search" placeholder="Filter by title" data-ev-search autocomplete="off" />
+        <div class="ev-chips" role="group" aria-label="Filter by type">
+          {types.map((t) => <button type="button" class="ctl" aria-pressed="false" data-ev-type={t}>{t}</button>)}
+        </div>
+        <p class="ev-count" role="status" aria-live="polite" data-ev-count></p>
+      </div>
+      <table class="evidence-table">
+        <caption class="visually-hidden">Evidence items</caption>
+        <thead><tr><th scope="col">Type</th><th scope="col">Title</th><th scope="col">Date</th><th scope="col">View or download</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr id={r.id} data-ev-row data-type={r.type} data-title={r.title.toLowerCase()}>
+              <td data-label="Type">{r.type}</td>
+              <th scope="row" data-label="Title">{r.title}</th>
+              <td data-label="Date" class="mono">{r.date || '–'}</td>
+              <td data-label="View">
+                {r.kind === 'image' && <a href={r.href} data-ev-kind="image" data-alt={r.alt} data-title={r.title}>View image<span class="visually-hidden">: {r.title}</span></a>}
+                {r.kind === 'csv' && <span class="ev-actions"><a href={r.href} data-ev-kind="csv" data-title={r.title}>Preview<span class="visually-hidden">: {r.title}</span></a> <a href={r.href} download>Download CSV</a></span>}
+                {r.kind === 'pdf' && <a href={r.href}>Download PDF<span class="visually-hidden">: {r.title}</span></a>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="ev-empty" hidden data-ev-empty>No evidence matches that filter.</p>
+      <p class="ev-footnote">Facts last checked {new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Asia/Kolkata' }).format(new Date(facts.last_verified))}.</p>
+    </div>
+  </section>
+  <dialog class="ev-modal" data-ev-modal aria-labelledby="ev-modal-title">
+    <div class="ev-modal-head">
+      <h2 id="ev-modal-title" data-ev-modal-title></h2>
+      <button type="button" class="ctl" data-ev-close>Close</button>
+    </div>
+    <div class="ev-modal-body" data-ev-modal-body></div>
+  </dialog>
+</Base>

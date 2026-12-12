@@ -1,0 +1,35 @@
+.honour-cards { display: grid; gap: 28px; grid-template-columns: 1fr; max-inline-size: 860px; }
+@media (min-width: 720px) { .honour-cards { grid-template-columns: 1fr 1fr; } }
+.holo-card, .plain-card { aspect-ratio: 5 / 7; min-block-size: min-content; }
+.holo-card { perspective: 900px; }
+.holo-inner, .plain-card {
+  position: relative; block-size: 100%; border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: var(--bg); overflow: hidden;
+}
+.holo-inner { transform-style: preserve-3d; transition: transform 240ms var(--ease); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.holo-content { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 3vw, 32px); block-size: 100%; }
+.holo-content h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
+.holo-content blockquote { margin: 8px 0 0; padding: 0; border: 0; }
+.holo-content blockquote p { font-size: 1rem; }
+.holo-content blockquote footer { font-size: .9375rem; margin-block-start: 4px; }
+.holo-content p:last-child { margin-block-start: auto; }
+.crest-mark { display: flex; flex-direction: column; font-stretch: 125%; font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: .9; letter-spacing: -.01em; }
+.crest-mark span { font-weight: 300; }
+.conrad-mark { font-stretch: 112%; font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
+/* Foil: conic gradient at 0.22 opacity, colour-dodge, angle follows the pointer (--fa). */
+.foil {
+  position: absolute; inset: -20%; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: color-dodge;
+  background: conic-gradient(from var(--fa, 210deg) at var(--fx, 50%) var(--fy, 50%), #FF5B1F, #FFD166, #6EE7F9, #A78BFA, #FF5B1F);
+}
+.shine {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 255, 255, .35), transparent 45%);
+  transition: opacity 240ms var(--ease);
+}
+.holo-card.is-live .shine { opacity: 1; }
+.holo-card.is-sheen .foil { animation: holo-sheen 12s linear infinite; }
+.holo-card.is-paused .foil { animation-play-state: paused; }
+@property --fa { syntax: '<angle>'; inherits: true; initial-value: 210deg; }
+@keyframes holo-sheen { to { --fa: 570deg; } }
+@media (prefers-reduced-motion: reduce) { .holo-inner { transform: none !important; } .holo-card .foil { animation: none !important; } }
+.honours-note { margin-block-start: 28px; }

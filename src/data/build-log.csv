@@ -1,0 +1,64 @@
+date,task,hours_aarav,hours_abhinav
+2024-08-02,Reviewing Already Published Literature,2.0,1.5
+2024-08-05,Reviewing Already Published Literature,1.5,2.0
+2024-08-08,Reviewing Already Published Literature,2.0,2.0
+2024-08-13,Youtube Videos to understand Drone Mechanics,2.0,2.0
+2024-08-17,Youtube Videos to understand Drone Mechanics,1.5,3.0
+2024-08-21,CAD prototyping delivery drone,2.0,1.5
+2024-08-25,CAD prototyping scout drone,1.5,2.0
+2024-08-26,CAD prototyping delivery drone,2.0,3.0
+2024-08-30,"Sourcing Materials ( flight controller, motors, etc)",1.5,1.5
+2024-09-01,"Sourcing Materials ( flight controller, motors, etc)",2.0,3.0
+2024-09-04,"Sourcing Materials ( flight controller, motors, etc)",3.0,1.5
+2024-09-14,"Equipment testing ( LiDARs, FPV system, Radio telemetry)",2.0,2.0
+2024-10-01,Assembly for delivery drone,3.0,1.5
+2024-10-04,Assembly for delivery drone,1.5,3.0
+2024-10-07,Assembly for delivery drone,3.0,2.0
+2024-10-14,Assembly for delivery drone,2.0,1.5
+2024-10-15,Motor testing,1.5,2.0
+2024-10-16,Beta Flight Integration,1.0,1.5
+2024-10-20,Beta Flight Integration,2.0,1.5
+2024-10-27,Beta Flight Integration,1.0,2.0
+2024-11-10,Sorting out glitches in the ArduPilot Software,1.5,1.5
+2024-11-15,Sorting out glitches in the ArduPilot Software,2.0,2.0
+2024-12-01,Sorting out glitches in the ArduPilot Software,1.0,1.5
+2024-12-04,Uploading our Firmware to the software,1.5,2.0
+2024-12-18,Uploading our Firmware to the software,1.5,2.0
+2025-02-02,Final Calibrations and first test flight,2.0,1.5
+2025-03-04,Drop Mechanism CAD design,1.0,2.0
+2025-03-08,Drop Mechanism CAD design,1.5,1.5
+2025-03-09,Drop Mechanism construction,2.0,1.5
+2025-03-17,Testing the drop mechanism,3.0,1.5
+2025-03-24,10 test flights,1.5,3.0
+2025-04-01,Fixing glitches,2.0,2.0
+2025-04-03,Fixing glitches,1.0,3.0
+2025-04-10,Scout drone assembly,2.0,2.0
+2025-06-01,Scout drone assembly,1.5,3.0
+2025-06-03,Scout drone assembly,1.0,2.0
+2025-06-05,Scout drone calibration,2.0,2.0
+2025-06-10,Test flights,1.0,3.0
+2025-06-15,Test flights,2.0,1.5
+2025-06-21,Test flights (Advanced Manoeuvres),3.0,3.0
+2025-06-26,Repairs to damaged parts due to test flight crashes,2.0,2.0
+2025-07-01,Final Test flights,1.0,3.0
+2025-07-04,FPV camera installation to both drones,1.5,1.5
+2025-07-09,FPV camera and goggles testing,2.0,2.0
+2025-07-11,LiDAR integration,1.0,1.0
+2025-07-12,Autonomous flight integration for delivery drone,2.0,1.5
+2025-07-14,Autonomous flight integration for delivery drone,2.0,1.0
+2025-07-19,Autonomous flight integration for delivery drone,2.0,2.0
+2025-07-21,Terrain Mapping set up for scout drone,1.5,1.0
+2025-07-22,Terrain Mapping set up for scout drone,2.0,1.5
+2025-07-24,Terrain Mapping set up for scout drone,2.0,1.0
+2025-08-01,Terrain Mapping set up for scout drone,2.0,2.0
+2025-08-04,integrated test flights,2.0,2.0
+2025-08-12,integrated test flights,2.0,1.0
+2025-08-15,integrated test flights,2.0,1.5
+2025-08-17,Data accumulation for report,2.0,2.0
+2025-08-18,Data accumulation for report,1.0,2.0
+2025-08-19,Data accumulation for report,2.0,1.0
+2025-08-20,Report Making,1.5,1.5
+2025-08-21,Report Making,2.0,1.0
+2025-08-22,Report Making,1.0,1.0
+2025-08-26,Report Making,2.0,1.5
+2025-08-28,Report Making,3.0,2.0

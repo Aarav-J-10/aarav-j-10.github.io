@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+---
+<button type="button" class="to-top" data-to-top hidden>
+  <Icon name="arrow-up" />
+  <span class="visually-hidden">Back to top</span>
+</button>
+<style is:global>
+  .to-top {
+    position: fixed; z-index: 40; inset-inline-end: 20px;
+    inset-block-end: calc(20px + 56px + 12px + env(safe-area-inset-bottom));
+    inline-size: 44px; block-size: 44px; display: grid; place-items: center;
+    border: 1px solid var(--ink); border-radius: 10px; background: var(--bg); color: var(--ink);
+    transition: background-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+  }
+  .to-top[hidden] { display: none; }
+  @media (hover: hover) { .to-top:hover { background: var(--ink); color: var(--bg); } }
+  body.no-fab .to-top { inset-block-end: calc(20px + env(safe-area-inset-bottom)); }
+</style>

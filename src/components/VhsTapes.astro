@@ -1,0 +1,31 @@
+---
+// Rendered only when src/data/videos.json has entries (MASTER_PROMPT Part F).
+import videos from '../data/videos.json';
+interface Video { n: number; date: string; youtube: string; title?: string }
+const list = videos as Video[];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+{list.length > 0 && (
+  <section class="band" id="flights" aria-labelledby="flights-h">
+    <div class="wrap">
+      <h2 id="flights-h">Test flights, as filmed.</h2>
+      <ul class="vhs-grid" role="list">
+        {list.map((v) => (
+          <li class="card vhs">
+            <button type="button" class="vhs-screen" data-youtube={v.youtube} aria-label={`Play flight ${pad(v.n)}, ${v.date}`}>
+              <span class="vhs-stamp mono" aria-hidden="true">{v.date}</span>
+            </button>
+            <p class="mono vhs-label">FLIGHT {pad(v.n)} / {v.date}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<style is:global>
+  .vhs-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .vhs-screen { display: block; inline-size: 100%; aspect-ratio: 4 / 3; border: 10px solid #1a1a1a; border-radius: 14px; background: #000 repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 2px); position: relative; }
+  .vhs-stamp { position: absolute; inset-inline-end: 10px; inset-block-end: 8px; color: #fff; font-size: .875rem; }
+  @media (hover: hover) { .vhs-screen:hover { filter: url(#vhs-wobble) contrast(1.1); } }
+  .vhs-label { padding: 10px 14px; font-size: .9375rem; }
+</style>
