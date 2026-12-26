@@ -1,11 +1,11 @@
 [
   {
     "name": "delivery",
-    "meshes": 130,
-    "triangles": 11750,
-    "raw": 625500,
-    "draco": 95732,
-    "usdz": 1535017
+    "meshes": 127,
+    "triangles": 11714,
+    "raw": 620000,
+    "draco": 95308,
+    "usdz": 1525829
   },
   {
     "name": "scout",

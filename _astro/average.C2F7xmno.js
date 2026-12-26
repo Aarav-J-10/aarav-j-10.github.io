@@ -1,0 +1,1 @@
+function d(e){const n=[...e.querySelectorAll('input[type="radio"]')],t=()=>{e.dataset.view=n.find(a=>a.checked)?.value??"inside"};n.forEach(a=>a.addEventListener("change",t)),addEventListener("pageshow",t),t(),e.dataset.ready=""}export{d as init};
